@@ -57,5 +57,5 @@ writer.flush()
 
 #### Write to a writer in a single go
 ```
-writer.write(generate_some_data())
+writer.write(generate_data_from_somewhere())
 ```
