@@ -73,12 +73,17 @@ Steps for carrying out joins
 * Perform the join given a field in the destination space (required for length), an aggregation function, and the foreign key (`join`)
 ```
 # Example, get assessment count per patient
+
+# create the foreign key
 pids = datastore.get_reader(patients['id'])
 apids = datastore.get_reader(assessments['patient_id'])
 wfkey = datastore.get_writer(assessments, 'fkey', timestamp, 'int64')
-# create the foreign key
-fkey = datastore.get_index(pids, apids, wfkey)
+
+datastore.get_index(pids, apids, wfkey)
+
 #join
+fkey = datastore.get_writer(assessments['fkey'])
 acounts = datastore.get_numeric_reader(patients, 'acounts', timestamp, 'uint32')
+
 datastore.join(pids, fkey, acounts)
 ```
