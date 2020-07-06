@@ -59,3 +59,15 @@ writer.flush()
 ```
 writer.write(generate_data_from_somewhere())
 ```
+
+## Advanced
+
+#### Joins
+
+Steps for carrying out joins
+* Requires primary key and foreign key
+  * primary key for this example is patients.id
+  * foreign key for this example is assessments.patient_id
+* Generate a set of indices for the foreign key (`get_index`)
+  * Note, the data must be sorted so that data is sorted primarily on foreign key
+* Perform the join given a field in the destination space (required for length) aggregation function, and the foreign key (`join`)
