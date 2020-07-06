@@ -60,6 +60,22 @@ writer.flush()
 writer.write(generate_data_from_somewhere())
 ```
 
+## Medium
+
+#### Use of DataStore.process
+
+DataStore.process provides scalability in the case that even a few individual fields are too large to fit in memory. Given a set of readers and writers, it internally iterates over subsets of readers and writers, applying a predicate that you supply to be run on each chunk in turn
+
+```
+def functor(foo, bar):
+    bar[:] = foo * 2
+
+foo = persistence.NumericReader(datastore, hf['foo'])
+bar = persistence.NumericWriter(datastore, hf, 'twofoo', ts, 'uint32')
+
+datastore.process({'foo': foo}, {'footwo': footwo}, functor)
+```
+
 ## Advanced
 
 #### Joins
