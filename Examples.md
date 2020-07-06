@@ -64,7 +64,7 @@ writer.write(generate_data_from_somewhere())
 
 #### Thinking in numpy
 
-The most important thing to understand when working with readers is that, once you have read the data from a reader, it is in a numpy ndarray and all of the good practices of working with numpy arrays applies.
+The most important thing to understand when working with readers is that, once you have read the data from a reader, it is in a numpy ndarray and all of the good practices of working with numpy arrays applies. In particular, performance is massively affected by dropping out of numpy for any reason (iterating loops explicitly, for example).
 
 #### Combining filters, the wrong way
 ```
