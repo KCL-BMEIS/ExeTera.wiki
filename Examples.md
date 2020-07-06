@@ -5,9 +5,9 @@
 #### Get a Datastore
 
 ```
-from core.persistence import Dataset
+from core.persistence import Datastore
 
-d = Dataset()
+datastore = Datastore()
 ```
 
 #### Load a hdf5 Dataset and list all of the top level groups
@@ -43,7 +43,11 @@ csw = datastore.get_categorical_writer(patients, 'boo', timestamp, {'no':0, 'may
 nsw = datastore.get_numeric_writer(patients, 'far', timestamp, 'uint32')
 tsw = datastore.get_timestamp_writer(patients, 'foobar', timestamp)
 ```
-
+#### Get a compatible writer from a reader
+```
+reader = datastore.get_reader(group, 'foo')
+writer = reader.get_writer(reader, destination_group, 'bar')
+```
 #### Write to a writer in chunks
 ```
 for c in chunks_from_somewhere:
