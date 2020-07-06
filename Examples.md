@@ -121,8 +121,8 @@ wfkey = datastore.get_writer(assessments, 'fkey', timestamp, 'int64')
 datastore.get_index(pids, apids, wfkey)
 
 #join
-fkey = datastore.get_writer(assessments['fkey'])
-acounts = datastore.get_numeric_reader(patients, 'acounts', timestamp, 'uint32')
+fkey = datastore.get_reader(assessments['fkey'])
+acounts = datastore.get_numeric_writer(patients, 'a_counts', timestamp, 'uint32')
 
-datastore.join(pids, fkey, acounts)
+datastore.join(pids, fkey, aggregated_counts, a_counts)
 ```
