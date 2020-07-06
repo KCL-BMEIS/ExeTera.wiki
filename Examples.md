@@ -62,6 +62,28 @@ writer.write(generate_data_from_somewhere())
 
 ## Medium
 
+#### Thinking in numpy
+
+The most important thing to understand when working with readers is that, once you have read the data from a reader, it is in a numpy ndarray and all of the good practices of working with numpy arrays applies.
+
+#### Combining filters, the wrong way
+```
+rfoo = datastore.get_reader(file['foo'])[:] # a numeric value
+rbar = datastore.get_reader(file['bar'])[:] # a boolean value
+result = datastore.get_writer(file, 'result', timestamp, 'bool')
+rresult = result.chunk_factory(len(rfoo))
+for i in rfoo:
+    rresult[i] = rfoo[i] == 1 and rbar[i] is False
+result.write(rresult)
+```
+
+#### Combining filters, the right way
+```
+rfoo = datastore.get_reader(file['foo'])[:] # a numeric value
+rbar = datastore.get_reader(file['bar'])[:] # a boolean value
+result = datastore.get_writer(file, 'result', timestamp, 'bool')
+result.write((rfoo == 1) & (rbar is False))
+```
 
 ## Advanced
 
