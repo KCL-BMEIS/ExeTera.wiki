@@ -50,3 +50,30 @@ Categorical fields are fields where only a certain set of values is permitted. T
 
 ## Timestamp
 Timestamp fields are arrays of float64 posix timestamp values. These can be mapped to and from datetime fields when performing complex operations. The decision to store dates and datetimes this way is primarily one of performance. It is very quick to check whether millions of timestamps are before or after a given point in time by converting that point in time to a posix timestamp and peforming a fast floating point comparison.
+
+# Operations
+
+## Reading from readers
+Readers don't read any of the field data from storage until the user explicitly requests it. The user does this by performing array dereference:
+```
+r = datastore.get_reader(dataset['foo'])
+rvalues = r[:]
+```
+This reads the whole of a given field from the dataset.
+
+## Writing to writers
+Writers are written to in one of two ways, `write_part` followed by `flush` or just `write`.
+When using `write_part`, `flush` must be called explicitly to mark the field as being completed.
+```
+w = datastore.get_numeric_writer(dataset, 'foo', timestamp, 'int32')
+for p in parts_from_somewhere:
+    w.write_part(p)
+w.flush()
+```
+When using `write`
+```
+w = datastore.get_numeric_writer(dataset, 'foo', timestamp, 'int32')
+w.write(data_from_somewhere)
+```
+Writers are marked completed upon `flush` or `write`. This is the last action that is taken when writing, and indicates that the operation was successfully completed.
+
