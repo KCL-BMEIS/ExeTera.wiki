@@ -3,18 +3,17 @@ This page covers the basic concepts behind the pipeline and the design decisions
 # HDF5
 HDF5 is a hierarchic key/value store. This means that it stores pairs of keys and data associated with that key. This is important because a dataset can be very large and the data that you want to perform analysis on can be a very small fraction of that dataset. HDF5 allows you to explore the hierarchic collection of fields without having to load them, and it allows you to load specific fields or even part of a field.
 
-# Readers and Writers
+# Fields
 Although we can load part of a field, which allows us to perform some types of processing on arbitrarily large fields, the native performance of HDF5 field iteration is very poor, and so much of the functionality of the pipeline is dedicated towards providing scalability without sacrificing performance.
 
-Readers and Writers have another purpose, which is to support useful metadata along with the field data itself, and also to hide the complexity behind storing certain datatypes efficiently
+Fields have another purpose, which is to support useful metadata along with the field data itself, and also to hide the complexity behind storing certain datatypes efficiently
 
 ## Datatypes
 
-The pipeline has the following datatypes that can be interacted with through Readers and Writers
-
+The pipeline has the following datatypes that can be interacted with through Fields
 ### Indexed string
 
-Index string exists to provide a compact format for storing variable length strings in HDF5. Python / HDF5 through `h5py` doesn't support efficient string storage and so we convert python strings to indexed strings before storing them, resulting in orders of magnitude smaller representation in some cases.
+Indexed strings exist to provide a compact format for storing variable length strings in HDF5. Python / HDF5 through `h5py` doesn't support efficient string storage and so we convert python strings to indexed strings before storing them, resulting in orders of magnitude smaller representation in some cases.
 Indexed strings are composed to two elements, a `uint8` 'value' array containing the byte data of all the strings concatenated together, and an index array indicating where a given entry starts and ends in the 'value' array.
 
 Example:
@@ -53,27 +52,30 @@ Timestamp fields are arrays of float64 posix timestamp values. These can be mapp
 
 # Operations
 
-## Reading from readers
-Readers don't read any of the field data from storage until the user explicitly requests it. The user does this by performing array dereference:
+## Reading from Fields
+Fields don't read any of the field data from storage until the user explicitly requests it. The user does this by performing array dereference on a field's `data` property:
 ```
-r = datastore.get_reader(dataset['foo'])
-rvalues = r[:]
+r = session.get(dataset['foo'])
+rvalues = r.data[:]
 ```
 This reads the whole of a given field from the dataset.
 
-## Writing to writers
-Writers are written to in one of two ways, `write_part` followed by `flush` or just `write`.
-When using `write_part`, `flush` must be called explicitly to mark the field as being completed.
+## Writing to fields
+Fields are written to in one of three ways:
+ * one or more calls to `write_part`, followed by `flush`
+ * a single call to `write`
+ * writing to the data member, if overwriting existing contents but maintaining the field length
+
 ```
-w = datastore.get_numeric_writer(dataset, 'foo', timestamp, 'int32')
+w = session.create_numeric(dataset, 'foo', 'int32')
 for p in parts_from_somewhere:
     w.write_part(p)
 w.flush()
 ```
 When using `write`
 ```
-w = datastore.get_numeric_writer(dataset, 'foo', timestamp, 'int32')
+w = session.create_numeric(dataset, 'foo', 'int32')
 w.write(data_from_somewhere)
 ```
-Writers are marked completed upon `flush` or `write`. This is the last action that is taken when writing, and indicates that the operation was successfully completed.
+Fields are marked completed upon `flush` or `write`. This is the last action that is taken when writing, and indicates that the operation was successfully completed.
 
