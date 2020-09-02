@@ -86,6 +86,9 @@ bar = session.create_numeric(file, 'bar', 'uint32')
 session.process({'foo': foo}, {'bar': bar}, functor)
 ```
 
+#### Merges
+
+
 #### Joins
 
 Steps for carrying out joins
