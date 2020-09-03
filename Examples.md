@@ -146,6 +146,7 @@ height = session.get(patient['height'])
 assessment_age = session.create_like(patients['age'], assessments, 'age') 
 assessment_height = session.create_like(patients['height'], assessments, 'height')
 s.left_merge(id, patient_id, left_fields=(age, height), right_writers=(assessment_age, assessment_height))
+```
 
 #### Joining / merging - old way
 
@@ -156,6 +157,7 @@ Steps for carrying out joins
 * Generate a set of indices for the foreign key (`get_index`)
   * Note, the data must be sorted so that data is sorted primarily on foreign key
 * Perform the join given a field in the destination space (required for length), an aggregation function, and the foreign key (`join`)
+
 ```
 # Example, get assessment count per patient
 
