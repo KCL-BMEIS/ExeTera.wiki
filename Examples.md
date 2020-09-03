@@ -20,6 +20,18 @@ with h5py.File(args.source, 'r+') as ds:
     print(k, ds[k])
 ```
 
+#### It is often a sensible approach to write derived values to a second datastore. This approach allows you to easily separate your derived results from standard data and saves space as your initial datastore can be used for multiple implementation
+```
+with h5py.File(args.source, 'r') as src:
+  with h5py.File(args.dest, 'w') as dest: # recreate dest from scratch
+    ...
+
+with h5py.File(args.source, 'r') as src:
+  with h5py.File(args.dest, 'r+') as dest: # recreate dest from scratch
+    ...
+```
+
+
 #### Get a field
 The field being loaded must represent a valid field (see [Concepts](Concepts))
 ```
@@ -27,11 +39,13 @@ r = session.get(dataset['patient_id'])
 print(len(r)) # writes out the length of the field without loading the values
 ```
 
+
 #### Load all of the data for a field
 ```
 r = session.get(dataset['patient_id'])
 values = r.data[:]
 ```
+
 
 #### Create a field
 ```
@@ -77,17 +91,30 @@ result.write((rfoo == 1) & (rbar == False))
 Session.process provides scalability in the case that even a few individual fields are too large to fit in memory. Given a set of readers and writers, it internally iterates over subsets of readers and writers, applying a predicate that you supply to be run on each chunk in turn
 
 ```
-def functor(foo, bar):
+def multiply_by_2(foo, bar):
     bar[:] = foo * 2
 
 foo = session.get(file['foo'])
 bar = session.create_numeric(file, 'bar', 'uint32')
 
-session.process({'foo': foo}, {'bar': bar}, functor)
+session.process({'foo': foo}, {'bar': bar}, multiply_by_2)
 ```
 
-#### Merges
+#### Sorting
 
+Sorting is done for you by `hystorex process` so that the data is organised as follows:
+ * Patients - 'created_at'
+ * Assessments - ('patient_id', 'created_at') - this means that all of the assessments for a given patient are grouped together
+ * Tests - ('patient_id', 'created_at') - this means that all of the tests for a given patient are grouped together
+
+If you want to change the sorted order it is done as follows:
+
+```
+    index = session.dataset_sort_index(session.get(src['foo']), session.get(src['bar']))
+    fields_to_sort = ('boo', 'far', 'boofar')
+    for f in fields_to_sort:
+      session.apply_index(index, session.get(src[f]), session.create_like(src[f], dest, f))
+```
 
 #### Joins
 
