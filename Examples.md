@@ -70,13 +70,43 @@ field.flush()
 field.write(generate_data_from_somewhere())
 ```
 
+#### Referring to fields
+Most of the session functions accept various representations of fields. The ones that are a bit more restrictive will be made more flexible in future releases. The following calls to apply_index are equivalent.
+
+```
+index = index_from_somewhere()
+raw_foo = a_numpy_array_from_somewhere()
+result = session.apply_index(index, src['foo']) # refer to the hdf5 Group that represents the field
+result = session.apply_index(index, session.get(src['foo']) # refer to the field
+result = session.apply_index(index, session.get(src['foo'].data[:]) # refer to the data in the field
+result = session.apply_index(index, raw_foo) # refer to a numpy array
+```
+
 ## Medium
 
 #### Thinking in numpy
 
 The most important thing to understand when working with readers is that, once you have read the data from a reader, it is in a numpy ndarray and all of the good practices of working with numpy arrays applies. In particular, performance is massively affected by dropping out of numpy for any reason (iterating loops explicitly, for example).
 
-#### Combining filters
+#### Combining filters - awkward way
+```
+foo = session.get(file['foo']).data[:] # a numeric value
+bar = session.get(file['bar']).data[:] # a boolean value
+result = session.create_numeric(file, 'result', 'bool')
+
+# terrible way - very slow
+for i in len(foo):
+  result.write_part(foo[i] == 1 and bar[i] is False)
+result.complete()
+
+# better but still slow
+result_= np.zeros(len(foo), dtype=np.bool)
+for r in len(result):
+  result_[r] = foo[r] == 1 and bar[r] is False
+result.write(result_)
+```
+
+#### Combining filters - numpy way
 ```
 foo = session.get(file['foo']).data[:] # a numeric value
 bar = session.get(file['bar']).data[:] # a boolean value
@@ -85,20 +115,6 @@ result.write((rfoo == 1) & (rbar == False))
 ```
 
 ## Advanced
-
-#### Use of Session.process
-
-Session.process provides scalability in the case that even a few individual fields are too large to fit in memory. Given a set of readers and writers, it internally iterates over subsets of readers and writers, applying a predicate that you supply to be run on each chunk in turn
-
-```
-def multiply_by_2(foo, bar):
-    bar[:] = foo * 2
-
-foo = session.get(file['foo'])
-bar = session.create_numeric(file, 'bar', 'uint32')
-
-session.process({'foo': foo}, {'bar': bar}, multiply_by_2)
-```
 
 #### Sorting
 
@@ -114,7 +130,12 @@ If you want to change the sorted order it is done as follows:
     fields_to_sort = ('boo', 'far', 'boofar')
     for f in fields_to_sort:
       session.apply_index(index, session.get(src[f]), session.create_like(src[f], dest, f))
+
+    # alternatively, you can apply the index destructively to a field
+    for f in fields_to_sort:
+      session.apply_index(index, src[f], src[f]) 
 ```
+
 
 #### Joins
 
@@ -129,15 +150,30 @@ Steps for carrying out joins
 # Example, get assessment count per patient
 
 # create the foreign key
-pids = datastore.get_reader(patients['id'])
-apids = datastore.get_reader(assessments['patient_id'])
-wfkey = datastore.get_writer(assessments, 'fkey', timestamp, 'int64')
+pids = session.get(patients['id'])
+apids = session.get(assessments['patient_id'])
+wfkey = datastore.create_numeric(assessments, 'fkey', 'int64')
 
-datastore.get_index(pids, apids, wfkey)
+session.get_index(pids, apids, wfkey)
 
 #join
-fkey = datastore.get_reader(assessments['fkey'])
-acounts = datastore.get_numeric_writer(patients, 'a_counts', timestamp, 'uint32')
+fkey = session.get(assessments['fkey'])
+a_counts = session.create_numeric(patients, 'a_counts', 'uint32')
 
-datastore.join(pids, fkey, aggregated_counts, a_counts)
+session.join(pids, fkey, aggregated_counts, a_counts)
 ```
+
+#### Use of Session.process
+
+Session.process provides scalability in the case that even a few individual fields are too large to fit in memory. Given a set of readers and writers, it internally iterates over subsets of readers and writers, applying a predicate that you supply to be run on each chunk in turn
+
+```
+def multiply_by_2(foo, bar):
+    bar[:] = foo * 2
+
+foo = session.get(file['foo'])
+bar = session.create_numeric(file, 'bar', 'uint32')
+
+session.process({'foo': foo}, {'bar': bar}, multiply_by_2)
+```
+
