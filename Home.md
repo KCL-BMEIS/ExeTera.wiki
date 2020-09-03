@@ -1,4 +1,4 @@
-Welcome to the zoe-data-prep wiki!
+Welcome to the HyStore wiki!
 
 Please ensure you have read the README. You'll find the basic instructions there.
 The wiki is focused on the hdf5 dataset functionality rather than the legacy csv functionality. The csv functionality is maintained for supporting existing import code, but should not be used for new analytics.
@@ -22,7 +22,7 @@ See [Processing Script](Processing-Script) for a detailed definition of what is 
 See [Examples](Examples) for a whole range of useful operations using the pipeline.
 
 ## Usage with python
-Having run `h5import` and `h5process`, you should have a hdf5 file containing the fields imported from the source csv files, along with additional fields that have been generated from the source data. Once this is done, you can query fields, run custom analyses and write additional fields to your dataset (or to additional files).
+Having run `hystorex import` and `hystorex process, you should have a hdf5 file containing the fields imported from the source csv files, along with additional fields that have been generated from the source data. Once this is done, you can query fields, run custom analyses and write additional fields to your dataset (or to additional files).
 
 
 
