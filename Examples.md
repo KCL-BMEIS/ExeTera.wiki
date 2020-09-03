@@ -114,8 +114,6 @@ result = session.create_numeric(file, 'result', 'bool')
 result.write((rfoo == 1) & (rbar == False))
 ```
 
-## Advanced
-
 #### Sorting
 
 Sorting is done for you by `hystorex process` so that the data is organised as follows:
@@ -136,8 +134,20 @@ If you want to change the sorted order it is done as follows:
       session.apply_index(index, src[f], src[f]) 
 ```
 
+#### Joining / merging - recommended way
 
-#### Joins
+HyStore has a `merge` function that should be at least familiar to users of pandas.
+
+```
+id = session.get(patients['id'])
+patient_id = session.get(assessments['patient_id']
+age = session.get(patient['age'])
+height = session.get(patient['height'])
+assessment_age = session.create_like(patients['age'], assessments, 'age') 
+assessment_height = session.create_like(patients['height'], assessments, 'height')
+s.left_merge(id, patient_id, left_fields=(age, height), right_writers=(assessment_age, assessment_height))
+
+#### Joining / merging - old way
 
 Steps for carrying out joins
 * Requires primary key and foreign key
@@ -156,12 +166,13 @@ wfkey = datastore.create_numeric(assessments, 'fkey', 'int64')
 
 session.get_index(pids, apids, wfkey)
 
-#join
+# join
 fkey = session.get(assessments['fkey'])
 a_counts = session.create_numeric(patients, 'a_counts', 'uint32')
 
 session.join(pids, fkey, aggregated_counts, a_counts)
 ```
+### Advanced
 
 #### Use of Session.process
 
