@@ -24,6 +24,8 @@ See [Examples](Examples) for a whole range of useful operations using the pipeli
 ## Usage with python
 Having run `hystorex import` and `hystorex process`, you should have a hdf5 file containing the fields imported from the source csv files, along with additional fields that have been generated from the source data. Once this is done, you can query fields, run custom analyses and write additional fields to your dataset (or to additional files).
 
+# Refactors
+See [Refactors](Refactors) for details on the near-term and longer-term changes to the API
 
 
 
