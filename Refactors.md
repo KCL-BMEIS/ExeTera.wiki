@@ -1,4 +1,4 @@
-Refactoring ExeTera
+# Refactoring ExeTera
 
 A number of high-level, big impact changes need to be made to the ExeTera codebase. These are required to make ExeTera API more generalisable and easier to use, but allow to allow for upcoming changes to be carried out with less impact, both in terms of code changes and in terms of changes to the API.
 
@@ -38,6 +38,7 @@ s = Session()
 src = s.open("my/dataset", "src")
 flt = # calculate a filter
 src["table/field"].apply_filter(flt)
+```
 
 #### Apply filter to field
 
