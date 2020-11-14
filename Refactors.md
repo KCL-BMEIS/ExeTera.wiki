@@ -15,6 +15,7 @@ The following major refactors are planned:
 ### Problem examples with hypothetical improvements
 
 #### Apply Filter
+
 From
 ```
 s = Session()
@@ -25,8 +26,34 @@ s.apply_filter(flt, f)
 ```
 To
 ```
+s = Session()
 src = s.open("my/dataset", "src")
 flt = # calculate a filter
 f = src["table/field"]
-f.apply_filter(flt, f)
+f.apply_filter(flt)
+```
+or
+```
+s = Session()
+src = s.open("my/dataset", "src")
+flt = # calculate a filter
+src["table/field"].apply_filter(flt)
+
+#### Apply filter to field
+
+From
+```
+s = Session()
+src = s.open("my/dataset", "src")
+flt = # calculate a filter
+for k, v in src['table'].items():
+    s.apply_filter(flt, s.get(v))
+```
+To
+```
+s = Session()
+src = s.open("my/dataset", "src")
+flt = # calculate a filter
+tab = src['table']
+tab.apply_filter(flt)
 ```
