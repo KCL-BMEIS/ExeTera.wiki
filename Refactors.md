@@ -14,7 +14,7 @@ The following major refactors are planned:
 
 ### Problem examples with hypothetical improvements
 
-#### Apply Filter
+#### Apply filter to field
 
 From
 ```
@@ -40,7 +40,7 @@ flt = # calculate a filter
 src["table/field"].apply_filter(flt)
 ```
 
-#### Apply filter to field
+#### Apply filter to table/group
 
 From
 ```
@@ -57,4 +57,11 @@ src = s.open("my/dataset", "src")
 flt = # calculate a filter
 tab = src['table']
 tab.apply_filter(flt)
+```
+or
+```
+s = Session()
+src = s.open("my/dataset", "src")
+flt = # calculate a filter
+src['table'].apply_filter(flt)
 ```
