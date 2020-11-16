@@ -136,7 +136,7 @@ If you want to change the sorted order it is done as follows:
 
 #### Joining / merging - recommended way
 
-HyStore has a `merge` function that should be at least familiar to users of pandas.
+HyStore has `merge_left`, `merge_right` and `merge_inner` functions that provide pandas-like merge functionality.
 
 ```
 id = session.get(patients['id'])
@@ -145,7 +145,7 @@ age = session.get(patient['age'])
 height = session.get(patient['height'])
 assessment_age = session.create_like(patients['age'], assessments, 'age') 
 assessment_height = session.create_like(patients['height'], assessments, 'height')
-s.left_merge(patient_id, id, left_fields=(age, height), right_writers=(assessment_age, assessment_height))
+s.merge_left(patient_id, id, right_fields=(age, height), right_writers=(assessment_age, assessment_height))
 ```
 
 #### Joining / merging - old way
