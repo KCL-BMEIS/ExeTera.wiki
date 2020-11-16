@@ -145,7 +145,7 @@ age = session.get(patient['age'])
 height = session.get(patient['height'])
 assessment_age = session.create_like(patients['age'], assessments, 'age') 
 assessment_height = session.create_like(patients['height'], assessments, 'height')
-s.left_merge(id, patient_id, left_fields=(age, height), right_writers=(assessment_age, assessment_height))
+s.left_merge(patient_id, id, left_fields=(age, height), right_writers=(assessment_age, assessment_height))
 ```
 
 #### Joining / merging - old way
