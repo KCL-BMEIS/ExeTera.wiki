@@ -34,21 +34,35 @@ Note that older versions of the schema can have `hystore` (the old name for exet
 
 ## Schema tag
 
-The schema tag contains a set of group tags that indicate the name of the group
+The schema tag contains a set of group tags that indicate the name of each group
 
 ```
 {
     ...
     "schema": {
-        "table1": {
-            ...
-        },
-        "table2": {
-            ...
-        },
-        "table_blah" {
-            ...
+        "table1": ...,
+        "table2": ...,
+        "table_blah": ...
+    }
+}
+```
+
+Each entry has the following tags
+
+```
+<table_name>: {
+    "primary_keys": ["field1, field2"],
+    "foreign_keys": {
+        "field3": {
+            "space": "other_table",
+            "key": "other_table_field_1"
         }
+    },
+    "fields": {
+        "field1": ...,
+        "field2": ...,
+        "field3": ...,
+        ...
     }
 }
 ```
