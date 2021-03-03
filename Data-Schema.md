@@ -47,11 +47,15 @@ The schema tag contains a set of group tags that indicate the name of each group
 }
 ```
 
-### Schema: primary keys
+Each entry contains a dictionary conforming to the table schema element.
+
+### Table tag
+
+#### Table: primary key tag
 
 Primary keys is a list of fields in the table that together uniquely identify each row.
 
-### Schema: foreign keys
+#### Table: foreign keys tag
 
 Foreign keys is a list of fields in the table that act as foreign keys into other tables.
 Each foreign key can be a foreign key into multiple tables. If it is a foreign key into a single table, then the array surrounding each entry can be omitted
