@@ -21,9 +21,35 @@ ExeTera expects two top-level tags. The first indicates that this is an ExeTera 
 
 ```
 {
-  "exetera": {
-      "version": {
-      }
-   },
+    "exetera": {
+        "version": "1.0.0"
+    },
+    "schema": {
+        ...
+    }
+}
+```
 
+Note that older versions of the schema can have `hystore` (the old name for exetera) instead of `exetera`.
+
+## Schema tag
+
+The schema tag contains a set of group tags that indicate the name of the group
+
+```
+{
+    ...
+    "schema": {
+        "table1": {
+            ...
+        },
+        "table2": {
+            ...
+        },
+        "table_blah" {
+            ...
+        }
+    }
+}
+```
 
