@@ -40,9 +40,9 @@ The schema tag contains a set of group tags that indicate the name of each group
 {
     ...
     "schema": {
-        "table1": ...,
-        "table2": ...,
-        "table_blah": ...
+        <table1>: ...,
+        <table2>: ...,
+        <table_blah>: ...
     }
 }
 ```
@@ -57,35 +57,32 @@ Foreign keys is a list of fields in the table that act as foreign keys into othe
 Each foreign key can be a foreign key into multiple tables. If it is a foreign key into a single table, then the array surrounding each entry can be omitted
 
 ```
-"a_foreign_key": [
-    {
-        "space": "a_table",
-        "key": "a_key"
+<a_foreign_key>: {
+    <a_table>: {
+        "key": <a_key>
     },
-    {
-        "space": "another_table",
-        "key": "another_key"
+    <another_table>: {
+        "key": <another_key>
     }
-]
+}
 ```
 
 ### Schema: fields
 
 ```
 <table_name>: {
-    "primary_keys": ["field1, field2"],
+    "primary_keys": [<field1>, <field2>],
     "foreign_keys": {
-        "field3": [
-            {
-                "space": "other_table",
-                "key": "other_table_field_1"
+        <field3>: {
+            <other_table>: {
+                "key": <other_table_field_1>
             }
-        ]
+        }
     },
-    "fields": {
-        "field1": ...,
-        "field2": ...,
-        "field3": ...,
+    <fields>: {
+        <field1>: ...,
+        <field2>: ...,
+        <field3>: ...,
         ...
     }
 }
