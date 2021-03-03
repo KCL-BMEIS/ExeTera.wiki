@@ -107,6 +107,15 @@ The `field_type` tag can take any of the following values:
  * "date"
 
 ### String field
-String fields import the incoming data as [indexed string](https://github.com/KCL-BMEIS/ExeTera/wiki/Concepts#indexed-string) fields
+String fields import the incoming data as [indexed string](https://github.com/KCL-BMEIS/ExeTera/wiki/Concepts#indexed-string) fields. They take no additional tags
+
+### Fixed string field
+Fixed string fields import the incoming data as fixed-length strings (i.e. strings that can be up to a certain number of characters long). They take an additional `length` tag indicating how long that should be. Note that the data stored in fixed-string fields is stored as byte arrays and so the length must be the number of bytes that the longest string takes up, rather than the number of characters.
+
+### Numeric field
+Numeric fields import the incoming data by converting it to the given type, if such a conversion is possible. Numeric fields may contain the following additional keys:
+ * `raw_type`: if "raw_type" is present, then this is the format that the expected data format. This field is usually not required, and is there for fields that are integer values but encoded as floating point values
+ * `value_type`: "value_type" is always required and must take one of the following values:
+   * 'float32', 'float64', 'bool', 'int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64'
 
 
