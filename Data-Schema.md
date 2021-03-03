@@ -51,6 +51,16 @@ Each entry contains a dictionary conforming to the table schema element.
 
 ### Table tag
 
+Each table entry describes a single table, the relationships between them, and descriptions for the fields within them.
+
+```
+<a_table>: {
+  "primary_keys": ...,
+  "foreign_keys": ...,
+  "fields": ...
+}
+```
+
 #### Table: primary key tag
 
 Primary keys is a list of fields in the table that together uniquely identify each row.
