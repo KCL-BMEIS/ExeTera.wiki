@@ -93,7 +93,20 @@ Each foreign key can be a foreign key into multiple tables. For each such table,
 
 ```
 
-### Schema: fields
+### Fields
 
+The field tag contains field specific formation information. Each field description maps to one <i>or more</i> fields in the resulting dataset. The contents of the field tag depend on the type of field in question.
+
+#### Field types
+The `field_type` tag can take any of the following values:
+ * "string"
+ * "fixed_string"
+ * "numeric"
+ * "categorical"
+ * "datetime"
+ * "date"
+
+### String field
+String fields import the incoming data as indexed string fields (see []())
 
 
