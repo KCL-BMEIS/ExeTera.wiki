@@ -63,7 +63,17 @@ Each table entry describes a single table, the relationships between them, and d
 
 #### Table: primary key tag
 
-Primary keys is a list of fields in the table that together uniquely identify each row.
+Primary keys is a list of fields in the table that together uniquely identify each row:
+ * This tag can be absent if the table has no primary key.
+ * If there is a single primary key, the tag contains a single string corresponding to the name of the field
+ * If the key is a compound key, the tag contains an array which itself contains a list of strings
+
+```
+"primary_keys": <foo>
+
+"primary_keys": [<foo>, <bar>]
+```
+
 
 #### Table: foreign keys tag
 
