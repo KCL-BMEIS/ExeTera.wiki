@@ -47,16 +47,40 @@ The schema tag contains a set of group tags that indicate the name of each group
 }
 ```
 
-Each entry has the following tags
+### Schema: primary keys
+
+Primary keys is a list of fields in the table that together uniquely identify each row.
+
+### Schema: foreign keys
+
+Foreign keys is a list of fields in the table that act as foreign keys into other tables.
+Each foreign key can be a foreign key into multiple tables. If it is a foreign key into a single table, then the array surrounding each entry can be omitted
+
+```
+"a_foreign_key": [
+    {
+        "space": "a_table",
+        "key": "a_key"
+    },
+    {
+        "space": "another_table",
+        "key": "another_key"
+    }
+]
+```
+
+### Schema: fields
 
 ```
 <table_name>: {
     "primary_keys": ["field1, field2"],
     "foreign_keys": {
-        "field3": {
-            "space": "other_table",
-            "key": "other_table_field_1"
-        }
+        "field3": [
+            {
+                "space": "other_table",
+                "key": "other_table_field_1"
+            }
+        ]
     },
     "fields": {
         "field1": ...,
