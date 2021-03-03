@@ -78,37 +78,22 @@ Primary keys is a list of fields in the table that together uniquely identify ea
 #### Table: foreign keys tag
 
 Foreign keys is a list of fields in the table that act as foreign keys into other tables.
-Each foreign key can be a foreign key into multiple tables. If it is a foreign key into a single table, then the array surrounding each entry can be omitted
+Each foreign key can be a foreign key into multiple tables. For each such table, the tag is the name of the table mapping to a si
 
 ```
 <a_foreign_key>: {
     <a_table>: {
-        "key": <a_key>
+        <key1>: <a_table_key1>,
+        <key2>: <a_table_key2>
     },
-    <another_table>: {
-        "key": <another_key>
+    <another_table> {
+        <key1>: <another_table_key1>
     }
 }
+
 ```
 
 ### Schema: fields
 
-```
-<table_name>: {
-    "primary_keys": [<field1>, <field2>],
-    "foreign_keys": {
-        <field3>: {
-            <other_table>: {
-                "key": <other_table_field_1>
-            }
-        }
-    },
-    <fields>: {
-        <field1>: ...,
-        <field2>: ...,
-        <field3>: ...,
-        ...
-    }
-}
-```
+
 
