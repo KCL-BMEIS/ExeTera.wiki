@@ -107,6 +107,6 @@ The `field_type` tag can take any of the following values:
  * "date"
 
 ### String field
-String fields import the incoming data as indexed string fields (see []())
+String fields import the incoming data as [indexed string](https://github.com/KCL-BMEIS/ExeTera/wiki/Concepts#indexed-string) fields
 
 
