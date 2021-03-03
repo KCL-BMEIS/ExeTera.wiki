@@ -118,4 +118,8 @@ Numeric fields import the incoming data by converting it to the given type, if s
  * `value_type`: "value_type" is always required and must take one of the following values:
    * 'float32', 'float64', 'bool', 'int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64'
 
+Numeric fields output two fields, one field that contains the imported values, and a second field that is the name of the first field plus `_valid`, that is a boolean field containing whether the corresponding numeric field entry is valid or not.
+
+### Categorical field
+Categorical fields map between a set of string values and 
 
