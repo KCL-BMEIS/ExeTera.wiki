@@ -121,5 +121,27 @@ Numeric fields import the incoming data by converting it to the given type, if s
 Numeric fields output two fields, one field that contains the imported values, and a second field that is the name of the first field plus `_valid`, that is a boolean field containing whether the corresponding numeric field entry is valid or not.
 
 ### Categorical field
-Categorical fields map between a set of string values and 
+Categorical fields map between a set of string values that represent categorical choices and integer values to represent them more compactly. Categorical fields always have a "categorical" tag that contains:
+ * `value_type`: the numerical type for the numerical categorical values (typically "int8")
+ * `strings_to_values`: the mapping between strings and their corresponding categorical values
+ * `out_of_range`: an optional tag that indicates that there are non-categorical values mixed in with the categorical values and provides a suffix to add to the field name for the out of range values
+
+Note, that when "out_of_range" is used, a separate, indexed-string field is created for those values. The value -1 is used for out of category values in the main field.
+
+```
+<a_categorical_field>: {
+    "field_type": "categorical",
+    "categorical": {
+        "value_type": "int8",
+        "strings_to_values": {
+            "": 0,
+            "not_applicable": 1,
+            "mild": 2,
+            "medium": 3,
+            "severe": 4
+        },
+        "out_of_range": "free_text"
+    }
+}
+``` 
 
