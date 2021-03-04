@@ -81,7 +81,7 @@ Foreign keys is a list of fields in the table that act as foreign keys into othe
 Each foreign key can be a foreign key into multiple tables. For each such table, the tag is the name of the table mapping to a si
 
 ```
-<a_foreign_key>: {
+"foreign_keys": {
     <a_table>: {
         <key1>: <a_table_key1>,
         <key2>: <a_table_key2>
