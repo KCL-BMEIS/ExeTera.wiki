@@ -108,9 +108,21 @@ The `field_type` tag can take any of the following values:
 
 ### String field
 String fields import the incoming data as [indexed string](https://github.com/KCL-BMEIS/ExeTera/wiki/Concepts#indexed-string) fields. They take no additional tags
+```
+<a_string_field>: {
+    "field_type": "string"
+}
+```
 
 ### Fixed string field
 Fixed string fields import the incoming data as fixed-length strings (i.e. strings that can be up to a certain number of characters long). They take an additional `length` tag indicating how long that should be. Note that the data stored in fixed-string fields is stored as byte arrays and so the length must be the number of bytes that the longest string takes up, rather than the number of characters.
+
+```
+<a_fixed_string_field>: {
+    "field_type": "fixed_string",
+    "length": 8
+}
+```
 
 ### Numeric field
 Numeric fields import the incoming data by converting it to the given type, if such a conversion is possible. Numeric fields may contain the following additional keys:
@@ -119,6 +131,13 @@ Numeric fields import the incoming data by converting it to the given type, if s
    * 'float32', 'float64', 'bool', 'int8', 'uint8', 'int16', 'uint16', 'int32', 'uint32', 'int64'
 
 Numeric fields output two fields, one field that contains the imported values, and a second field that is the name of the first field plus `_valid`, that is a boolean field containing whether the corresponding numeric field entry is valid or not.
+
+```
+<a_numeric_field>: {
+    "field_type": "numeric",
+    "value_type": "int32"
+}
+```
 
 ### Categorical field
 Categorical fields map between a set of string values that represent categorical choices and integer values to represent them more compactly. Categorical fields always have a "categorical" tag that contains:
