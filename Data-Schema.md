@@ -126,7 +126,7 @@ Categorical fields map between a set of string values that represent categorical
  * `strings_to_values`: the mapping between strings and their corresponding categorical values
  * `out_of_range`: an optional tag that indicates that there are non-categorical values mixed in with the categorical values and provides a suffix to add to the field name for the out of range values
 
-Note, that when "out_of_range" is used, a separate, indexed-string field is created for those values. The value -1 is used for out of category values in the main field.
+Note, that when "out_of_range" is used, a separate, indexed-string field is created for those values. The value `-1` is used for out of category values in the main field.
 
 ```
 <a_categorical_field>: {
