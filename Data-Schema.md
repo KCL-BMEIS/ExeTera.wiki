@@ -180,8 +180,8 @@ DateTime fields are currently limited to importing the following formats:
  * `YYYY-MM-DD HH:MM:SSz`
 
 DateTime fields create up to two additional fields, along with the float64 timestamp field:
- * <name>_days is a fixed string field that contains the `YYYY-MM-DD` part of the date time
- * <name>_set is a boolean field indicating whether the datetime is present for a given entry
+ * `<name>_days` is a fixed string field that contains the `YYYY-MM-DD` part of the date time
+ * `<name>_set` is a boolean field indicating whether the datetime is present for a given entry
 
 #### Date field
 
