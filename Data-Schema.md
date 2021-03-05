@@ -162,5 +162,30 @@ Note, that when "out_of_range" is used, a separate, indexed-string field is crea
         "out_of_range": "free_text"
     }
 }
-``` 
+```
+
+### DateTime field
+
+DateTime fields convert string datetime representations to float64 timestamps and fixed string fields with date resolution (i.e., year, month, day). DateTime fields take optional tag `optional` which indicates whether the field is expected to have missing entries or not. If this is not present, `"optional": "false"` is assumed.
+
+```
+{
+    "field_type": "datetime",
+    "optional": "False" 
+}
+```
+
+DateTime fields are currently limited to importing the following formats:
+ * YYYY-MM-DD HH:MM:SS.ffffffz
+ * YYYY-MM-DD HH:MM:SSz
+
+DateTime fields create up to two additional fields, along with the float64 timestamp field:
+ * <name>_days is a fixed string field that contains the `YYYY-MM-DD` part of the date time
+ * <name>_set is a boolean field indicating whether the datetime is present for a given entry
+
+#### Date field
+
+The date field essentially identical to the datetime field excepting that it accepts dates in the `YYYY-MM-DD` format rather than a datetime format.
+Other than that, it behaves identically to the datetime field.
+
 
