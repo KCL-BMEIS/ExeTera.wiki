@@ -169,7 +169,7 @@ Note, that when "out_of_range" is used, a separate, indexed-string field is crea
 DateTime fields convert string datetime representations to float64 timestamps and fixed string fields with date resolution (i.e., year, month, day). DateTime fields take optional tag `optional` which indicates whether the field is expected to have missing entries or not. If this is not present, `"optional": "false"` is assumed.
 
 ```
-{
+<a_datetime_field>: {
     "field_type": "datetime",
     "optional": "False" 
 }
