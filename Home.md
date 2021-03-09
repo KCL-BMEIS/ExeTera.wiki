@@ -1,4 +1,4 @@
-Welcome to the HyStore wiki!
+Welcome to the ExeTera wiki!
 
 Please ensure you have read the README. You'll find the basic instructions there.
 The wiki is focused on the hdf5 dataset functionality rather than the legacy csv functionality. The csv functionality is maintained for supporting existing import code, but should not be used for new analytics.
