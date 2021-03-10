@@ -8,10 +8,10 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Import schema
    * Importing via the `exetera import` command
    * Importing through code
- * ExeTera usage examples
+ * ExeTera API examples
    * Basics
    * Extended examples
-
+ * Using ExeTera with R
 
 # Python and R
 The analytics API is written in python, but should be usable though R via [reticulate](https://rstudio.github.io/reticulate/). Detailed examples of how to do this will be provided as soon as possible.
