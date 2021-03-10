@@ -3,11 +3,11 @@ Welcome to the ExeTera wiki!
 Please ensure you have read the README. You'll find the basic instructions for getting started there.
 
 This wiki contains pages on a number of topics that should help you get up to speed using ExeTera with your dataset. These topics are:
- * Concepts
+ * [Concepts](Concepts)
  * Importing data into Exetera
-   * Import schema
    * Importing via the `exetera import` command
    * Importing through code
+   * The [ExeTera data schema](Data-Schema)
  * ExeTera classes
    * Dataset (coming soon)
    * DataFrame (coming soon)
