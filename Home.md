@@ -8,6 +8,10 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Import schema
    * Importing via the `exetera import` command
    * Importing through code
+ * ExeTera classes
+   * Dataset (coming soon)
+   * DataFrame (coming soon)
+   * Field (coming soon)
  * ExeTera API examples
    * Basics
    * Extended examples
