@@ -1,5 +1,41 @@
 This page covers the basic concepts behind the pipeline and the design decisions that have gone into it.
 
+# Columnar organisation of data
+
+CSV files are what is known as row-oriented datasets. Each value for a given row is contiguous in memory. This creates many problems when processing large datasets because a typical analysis may only want to make use of a small number of the available fields. The ExeTera datastore stores data in a column-oriented fashion, by contrast, which means that all the data for a given field is together in memory. This is typically far more efficient for the vast majority of processing tasks.
+
+## Metadata vs. data
+
+ExeTera distinguishes between metadata and data. Metadata is the information about a field except for the actual data values themselves. It is typically much smaller than the actual data and thus is loaded up front when a dataset is opened.
+
+Data on the other hand, is only loaded when requested by the user or for processing.
+
+## Strongly typed fields
+
+ExeTera encourages the use of strongly-typed fields for fields that represent a specific underlying type, such as floating point numbers, integers or categorical variables. These are typically far more efficient to process than string fields and should be used whenever possible.
+
+The following datatypes are provided:
+ * Numeric fields
+ * Categorical fields
+ * DateTime / Date fields
+ * Fixed string fields
+ * Indexed string fields
+
+### Numeric fields
+
+Numeric fields can hold any of the following values:
+ * bool
+ * int8, int16, int32, int64
+ * uint8, uint16, uint32, uint64
+
+Please note, uint64 usage is discouraged. ExeTera makes heavy use of `numpy` under the hood and `numpy` has some odd conventions when it comes to `uint64` processing. In particular:
+```
+a = uint64(1)
+b = a + 1
+print(type(b))
+# float64
+```
+
 # HDF5
 HDF5 is a hierarchic key/value store. This means that it stores pairs of keys and data associated with that key. This is important because a dataset can be very large and the data that you want to perform analysis on can be a very small fraction of that dataset. HDF5 allows you to explore the hierarchic collection of fields without having to load them, and it allows you to load specific fields or even part of a field.
 
