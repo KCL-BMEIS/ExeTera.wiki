@@ -18,6 +18,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Basics
    * Extended examples
  * [Using ExeTera with R](Using-ExeTera-With-R)
+ * [Roadmap](Roadmap)
 
 ## Can't find what you are looking for?
 Please raise an issue so that additional examples can be provided.
