@@ -16,5 +16,5 @@ all = bi$slice(NULL)
 exetera = import("exetera") 
 s = exetera$core$session$Session() 
 src = s$open_dataset('adataset.hdf5', 'r', 'src') 
-s$get(src['afield'])$data['adataframe'][all])
+s$get(src['adataframe']['afield'])$data[all])
 ```
