@@ -7,6 +7,7 @@ It is possible to access ExeTera DataFrames and Fields through R but as it stand
 
 ## Accessing ExeTera through Rediculate
 
+This example shows how you can access data from a given field
 ```
 library(reticulate) 
 use_virtualenv("avirtualenv") 
@@ -15,5 +16,5 @@ all = bi$slice(NULL)
 exetera = import("exetera") 
 s = exetera$core$session$Session() 
 src = s$open_dataset('adataset.hdf5', 'r', 'src') 
-s$get(src['afield'])$data[all])
+s$get(src['afield'])$data['adataframe'][all])
 ```
