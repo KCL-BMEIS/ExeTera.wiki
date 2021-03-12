@@ -2,6 +2,24 @@ Welcome to the ExeTera wiki!
 
 Please ensure you have read the README. You'll find the basic instructions for getting started there.
 
+# ExeTera topics
+This wiki contains pages on a number of topics that should help you get up to speed using ExeTera with your dataset. These topics are:
+ * [What is ExeTera](What-Is-ExeTera)
+ * [Concepts](Concepts)
+ * Importing data into Exetera
+   * Importing via the `exetera import` command
+   * Importing through code
+   * The [ExeTera data schema](Data-Schema)
+ * ExeTera classes
+   * Dataset (coming soon)
+   * DataFrame (coming soon)
+   * Field (coming soon)
+ * ExeTera API examples
+   * Basics
+   * Extended examples
+ * Using ExeTera with R
+
+
 # What is ExeTera
 
 ExeTera is a data curation and analysis software that enables users to work effectively with large, related tables of data. It focuses on three features which we consider essential to being able to effective curate and analyse data:
@@ -27,22 +45,6 @@ It is typically the case that data is provided in multiple snapshots over time. 
 ## Curation
 
 Being able to load and analyse the data is a precondition for making analysis possible, but reliable, reproducible analytics requires more than this. Full reproducibility requires that both data and algorithms are treated as immutable. For algorithms, this requires that, once a version of an algorithm is released, any changes to the algorithm result in a new version of that algorithm. Furthermore, maintaining of current and historical versions of algorithms allows a comparison between them to be done when evaluating which version to use. This includes algorithms that turn out to be erroneous for some reason; being able to run both the erroneous version of an algorithm and its fixed version allows the user to check how the error has affected existing analyses.
-
-# ExeTera topics
-This wiki contains pages on a number of topics that should help you get up to speed using ExeTera with your dataset. These topics are:
- * [Concepts](Concepts)
- * Importing data into Exetera
-   * Importing via the `exetera import` command
-   * Importing through code
-   * The [ExeTera data schema](Data-Schema)
- * ExeTera classes
-   * Dataset (coming soon)
-   * DataFrame (coming soon)
-   * Field (coming soon)
- * ExeTera API examples
-   * Basics
-   * Extended examples
- * Using ExeTera with R
 
 # Python and R
 The analytics API is written in python, but should be usable though R via [reticulate](https://rstudio.github.io/reticulate/). Detailed examples of how to do this will be provided as soon as possible.
