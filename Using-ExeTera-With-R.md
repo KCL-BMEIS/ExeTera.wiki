@@ -7,7 +7,7 @@ It is possible to access ExeTera DataFrames and Fields through R but as it stand
 
 ## Accessing ExeTera through Rediculate
 
-This example shows how you can access data from a given field
+This example shows how you can access data from a given field (WORK IN PROGRESS!).
 ```
 library(reticulate) 
 use_virtualenv("avirtualenv") 
