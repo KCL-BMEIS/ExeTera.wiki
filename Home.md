@@ -17,10 +17,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
  * ExeTera API examples
    * Basics
    * Extended examples
- * Using ExeTera with R
-
-# Python and R
-The analytics API is written in python, but should be usable though R via [reticulate](https://rstudio.github.io/reticulate/). Detailed examples of how to do this will be provided as soon as possible.
+ * [Using ExeTera with R](Using-ExeTera-With-R)
 
 ## Can't find what you are looking for?
 Please raise an issue so that additional examples can be provided.
