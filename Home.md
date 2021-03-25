@@ -6,6 +6,7 @@ Please ensure you have read the README. You'll find the basic instructions for g
 This wiki contains pages on a number of topics that should help you get up to speed using ExeTera with your dataset. These topics are:
  * [What is ExeTera](What-Is-ExeTera)
  * [Concepts](Concepts)
+ * [Datatypes](Datatypes)
  * Importing data into Exetera
    * Importing via the `exetera import` command
    * Importing through code
