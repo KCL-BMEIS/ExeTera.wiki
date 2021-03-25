@@ -44,26 +44,6 @@ Closing a dataset is done through Session.close_dataset, as follows
   s.close_dataset('ds1')
 ```
 
-```
-import h5py
-
-with h5py.File(args.source, 'r+') as ds:
-  for k in ds.keys():
-    print(k, ds[k])
-```
-
-#### It is often a sensible approach to write derived values to a second datastore. This approach allows you to easily separate your derived results from standard data and saves space as your initial datastore can be used for multiple implementation
-```
-with h5py.File(args.source, 'r') as src:
-  with h5py.File(args.dest, 'w') as dest: # recreate dest from scratch
-    ...
-
-with h5py.File(args.source, 'r') as src:
-  with h5py.File(args.dest, 'r+') as dest: # recreate dest from scratch
-    ...
-```
-
-
 #### Get a field
 The field being loaded must represent a valid field (see [Concepts](Concepts))
 ```
@@ -220,5 +200,20 @@ foo = session.get(file['foo'])
 bar = session.create_numeric(file, 'bar', 'uint32')
 
 session.process({'foo': foo}, {'bar': bar}, multiply_by_2)
+
+
 ```
+
+#### It is often a sensible approach to write derived values to a second datastore. This approach allows you to easily separate your derived results from standard data and saves space as your initial datastore can be used for multiple implementation
+```
+with h5py.File(args.source, 'r') as src:
+  with h5py.File(args.dest, 'w') as dest: # recreate dest from scratch
+    ...
+
+with h5py.File(args.source, 'r') as src:
+  with h5py.File(args.dest, 'r+') as dest: # recreate dest from scratch
+    ...
+```
+
+
 
