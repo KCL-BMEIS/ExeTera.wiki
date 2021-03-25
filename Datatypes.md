@@ -57,6 +57,14 @@ strings = np.asarray(['a', 'bb', 'ccc', 'dddd', 'eeeee'])
 field.data.write(np.char.encode(strings))
 ```
 
+### Converting byte arrays from FixedStringField back to strings
+
+Again, this is an operation that you should only do when necessary, as for large arrays it is very expensive.
+
+```
+strings = np.char.decode(field.data[:])
+```
+
 ## NumericalField
 
 ## CategoricalField
