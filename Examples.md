@@ -6,12 +6,20 @@ These examples are focussed on getting you started with simple operations such a
 
 ### Creating a `Session`
 
-Creating a `Session` object can be done multiple ways, but we recommend that you wrap the session in a [context manager (`with` statement)](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement)
+Creating a `Session` object can be done multiple ways, but we recommend that you wrap the session in a [context manager (`with` statement)](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement).
+
 ```
 from hystore.core.session import Session
 
-session = Session()
+# recommended
+with Session() as s:
+  ...
+
+# not recommended
+s = Session()
 ```
+
+
 
 #### Load a hdf5 Dataset and list all of the top level groups
 
