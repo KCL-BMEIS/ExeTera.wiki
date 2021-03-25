@@ -31,7 +31,17 @@ Datasets can be opened in one of three modes:
 ```
 with Session() as s:
   ds1 = s.open_dataset('/path/to/my/first/dataset/a_dataset.hdf5', 'r', 'ds1')
-  ds2 = s.open_dataset('/path/to/my/second/dataset/another_dataset.hdf5', 'ds2')
+  ds2 = s.open_dataset('/path/to/my/second/dataset/another_dataset.hdf5', 'r+', 'ds2')
+```
+
+### Closing a dataset
+
+Closing a dataset is done through Session.close_dataset, as follows
+
+```
+# session and dataset opened previously...
+
+  s.close_dataset('ds1')
 ```
 
 ```
