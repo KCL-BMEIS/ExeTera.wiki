@@ -1,5 +1,34 @@
 This page covers the basic concepts behind the pipeline and the design decisions that have gone into it.
 
+# Basic concepts
+
+ExeTera is a piece of software that works with key / value pairs.
+
+Key / value pairs are a common idea in datastores; values are typically anything from a scalar value to many millions of values in an array. Keys are a way to identify one set of values from another. The reason data is organised as key / value pairs is that a dataset composed of many such values is that it is the quickest way to access all or some of the values associated with a small set of keys. This is in contrast with CSV files (and SQL-based relational databases) that organise data so that each element of a collection is stored next to another in memory.
+
+```
+CSV / SQL layout
+----------------
+ a     b     c     d
+ 1 ->  2 ->  3 ->  4
+ 5 ->  6 ->  7 ->  8
+ 9 -> 10 -> 11 -> 12
+13 -> 14 -> 15 -> 16
+17 -> 18 -> 19 -> 20
+21 -> 22 -> 23 -> 24
+```
+
+```
+Key-Value Store (e.g. ExeTera layout)
+ a     b     c     d
+ 1     7    13    19
+ 2     8    14    20
+ 3     9    15    21
+ 4    10    16    22
+ 5    11    17    23
+ 6    12    18    24
+```
+
 # Columnar organisation of data
 
 CSV files are what is known as row-oriented datasets. Each value for a given row is contiguous in memory. This creates many problems when processing large datasets because a typical analysis may only want to make use of a small number of the available fields. The ExeTera datastore stores data in a column-oriented fashion, by contrast, which means that all the data for a given field is together in memory. This is typically far more efficient for the vast majority of processing tasks.
