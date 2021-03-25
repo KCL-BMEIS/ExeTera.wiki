@@ -6,8 +6,9 @@ These examples are focussed on getting you started with simple operations such a
 
 ---
 
-### Creating a `Session`
+### Sessions
 
+#### Creating a session object
 Creating a `Session` object can be done multiple ways, but we recommend that you wrap the session in a [context manager (`with` statement)](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement). This allows the Session object to automatically manage the datasets that you have opened, closing them all once the `with` statement is exited.
 Opening and closing datasets is very fast. When working in jupyter notebooks or jupyter lab, please feel free to create a new `Session` object for each cell.
 
@@ -21,6 +22,8 @@ with Session() as s:
 # not recommended
 s = Session()
 ```
+
+---
 
 ### Loading dataset(s)
 
@@ -36,6 +39,8 @@ with Session() as s:
   ds2 = s.open_dataset('/path/to/my/second/dataset/another_dataset.hdf5', 'r+', 'ds2')
 ```
 
+---
+
 ### Closing a dataset
 
 Closing a dataset is done through Session.close_dataset, as follows
@@ -50,6 +55,8 @@ with Session() as s:
   s.close_dataset('ds1')
 ```
 
+---
+
 ### Enumerating the 'tables' present in a dataset
 
 A typical ExeTera datastore is partitioned into logical tables representing a collection of closely related fields. This can be viewed as being very similar to a SQL data table or a pandas DataFrame.
@@ -63,6 +70,8 @@ with Session() as s:
 
 ```
 
+---
+
 #### Get a field
 The field being loaded must represent a valid field (see [Concepts](Concepts))
 ```
@@ -70,11 +79,15 @@ r = session.get(dataset['patient_id'])
 print(len(r)) # writes out the length of the field without loading the values
 ```
 
+---
+
 #### Load all of the data for a field
 ```
 r = session.get(dataset['patient_id'])
 values = r.data[:]
 ```
+
+---
 
 #### Create a field
 ```
