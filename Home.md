@@ -11,7 +11,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Importing via the `exetera import` command
    * Importing through code
    * The [ExeTera data schema](Data-Schema)
- * ExeTera classes
+ * Key ExeTera classes
    * Session (coming soon)
    * Dataset (coming soon)
    * DataFrame (coming soon)
