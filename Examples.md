@@ -4,6 +4,8 @@
 
 These examples are focussed on getting you started with simple operations such as opening one or more datasets through the `Session` object, reading and writing fields, and how to manage your datasets when working with `ExeTera`
 
+---
+
 ### Creating a `Session`
 
 Creating a `Session` object can be done multiple ways, but we recommend that you wrap the session in a [context manager (`with` statement)](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement). This allows the Session object to automatically manage the datasets that you have opened, closing them all once the `with` statement is exited.
