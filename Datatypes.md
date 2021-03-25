@@ -67,6 +67,18 @@ strings = np.char.decode(field.data[:])
 
 ## NumericalField
 
+Numeric fields are just that, arrays of a given numeric value. Any primitive numeric value is supported, although use of `uint64` is discouraged, as this library is heavily reliant on `numpy` and `numpy` does unexpected things with `uint64` values
+```
+a = uint64(1)
+b = a + 1
+print(type(b))
+# float64
+```
+
 ## CategoricalField
 
-## TImestampField
+Categorical fields are fields where only a certain set of values is permitted. The values are stored as an array of `uint8` values, and mapped to human readable values through the 'key' field.
+
+## TimestampField
+
+Timestamp fields are arrays of float64 posix timestamp values. These can be mapped to and from datetime fields when performing complex operations. The decision to store dates and datetimes this way is primarily one of performance. It is very quick to check whether millions of timestamps are before or after a given point in time by converting that point in time to a posix timestamp and peforming a fast floating point comparison.
