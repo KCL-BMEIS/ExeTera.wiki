@@ -20,13 +20,14 @@ CSV / SQL layout
 
 ```
 Key-Value Store (e.g. ExeTera layout)
+-------------------------------------
  a     b     c     d
- 1     7    13    19
- 2     8    14    20
- 3     9    15    21
- 4    10    16    22
- 5    11    17    23
- 6    12    18    24
+ 1 |   7    13    19
+ 2 |   8    14    20
+ 3 |   9    15    21
+ 4 |  10    16    22
+ 5 |  11    17    23
+ 6 v  12    18    24
 ```
 
 # Columnar organisation of data
