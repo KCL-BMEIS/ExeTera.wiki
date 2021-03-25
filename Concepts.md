@@ -54,7 +54,9 @@ Such a field may contain data on millions of individuals' vaccinations. As such,
 2: fully_vaccinated
 ```
 
-Data on the other hand, is only loaded when requested by the user or for processing.
+Data on the other hand, is only loaded when requested by the user or for processing. This, along with the details of the field's type and the timestamp for when it was written, are the ***metadata***.
+
+The metadata is typically loaded for the whole dataset up front, whereas the data is only loaded on demand. This is because the metadata even for many thousands of fields is typically trivially small, whereas the data for many thousands of fields may be many times larger than a typical computers random access memory (RAM).
 
 ## Strongly typed fields
 
