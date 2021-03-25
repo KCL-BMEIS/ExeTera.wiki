@@ -44,6 +44,11 @@ See [Processing Script](Processing-Script) for a detailed definition of what is 
 ## Examples
 Examples are currently split up into [Basic Examples](Basic-Examples) that are intended to get you opening datasets and reading and writing fields, and [Intermediate Examples](Intermediate-Examples) that get you into filtering, sorting and merging fields and groups. We are also planning to create a toy dataset and you can play with in a series of more extended examples through jupyter notebooks. Until then, please take a look at [ExeTeraCovid](https://github.com/KCL-BMEIS/ExeTeraCovid/tree/main/notebooks)'s collection of tutorial notebooks for larger examples of how to use ExeTera.
 
+## Documentation
+This wiki covers the key [concepts](Concepts) behind ExeTera's design and provides you with a number of examples to get started with making use of ExeTera on your datasets.
+
+API documentation can be found at [readthedocs.io](https://exetera.readthedocs.io/en/latest/exetera.html). This is quite new, and so you may still prefer to look at the docstrings in the codebase.
+
 ## Usage with python
 Having run `exetera import`, you should have a hdf5 file containing the fields imported from the source csv files, along with additional fields that have been generated from the source data. Once this is done, you can query fields, run custom analyses and write additional fields to your dataset (or to additional files).
 
