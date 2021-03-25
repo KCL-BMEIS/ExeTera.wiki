@@ -39,7 +39,11 @@ with Session() as s:
 Closing a dataset is done through Session.close_dataset, as follows
 
 ```
-# session and dataset opened previously...
+with Session() as s:
+  ds1 = s.open_dataset('/path/to/dataset.hdf5', 'r', 'ds1')
+
+  # do some work
+  ...
 
   s.close_dataset('ds1')
 ```
