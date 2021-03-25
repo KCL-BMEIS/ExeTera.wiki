@@ -48,6 +48,19 @@ with Session() as s:
   s.close_dataset('ds1')
 ```
 
+### Enumerating the 'tables' present in a dataset
+
+A typical ExeTera datastore is partitioned into logical tables representing a collection of closely related fields. This can be viewed as being very similar to a SQL data table or a pandas DataFrame.
+```
+with Session() as s:
+  ds = s.open_datset('/path/to/dataset.hdf5', 'r', 'ds')
+
+  # list the tables present in this dataset
+  for k in ds.keys():
+    print(k)
+
+```
+
 #### Get a field
 The field being loaded must represent a valid field (see [Concepts](Concepts))
 ```
@@ -55,13 +68,11 @@ r = session.get(dataset['patient_id'])
 print(len(r)) # writes out the length of the field without loading the values
 ```
 
-
 #### Load all of the data for a field
 ```
 r = session.get(dataset['patient_id'])
 values = r.data[:]
 ```
-
 
 #### Create a field
 ```
