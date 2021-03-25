@@ -46,7 +46,7 @@ Consider a field for `Vaccination Status`. `Vaccination Status` has three distin
  * 'partially_vaccinated'
  * 'fully_vaccinated'
 
-Such a field may contain data on millions of individuals' vaccinations. As such, the data is stored as a [categorical field](https://github.com/KCL-BMEIS/ExeTera/wiki/Data-Schema#categorical-field). Strings are very expensive values to store when there are many millions of them, and so we prefer to store the data as a more efficient type (typically 8 bit integers). The array of millions of 8 bit integers is the data. We maintain a mapping between the strings and the numbers for the user's convenience
+Such a field may contain data on millions of individuals' vaccinations. As such, the data is stored as a [categorical field](https://github.com/KCL-BMEIS/ExeTera/wiki/Data-Schema#categorical-field). Strings are very expensive values to store when there are many millions of them, and so we prefer to store the data as a more efficient type (typically 8 bit integers). The array of millions of 8 bit integers is the ***data***. We maintain a mapping between the strings and the numbers for the user's convenience
 
 ```
 0: not_vaccinated
