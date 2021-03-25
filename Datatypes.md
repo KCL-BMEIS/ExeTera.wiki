@@ -5,18 +5,18 @@ In order to maximise performance, both in terms of processing speed and memory f
 ## ExeTera Datatypes
 
 ExeTera makes the following datatypes available for use:
-* Variable length (indexed) strings
-* Fixed-length strings
-* Numerical values
-* Categorical values
-* DateTime / Date values
+* Variable length (indexed) strings as `IndexedStringField` objects
+* Fixed-length strings as `FixedStringField` objects
+* Numerical values as `NumericField` objects
+* Categorical values as `CategoricalField` objects
+* DateTime / Date values `TimestampField` objects
 
-### Variable length (indexed) strings
+### `IndexedStringField`s
 
-### Fixed-length strings
+### `FixedStringField`s
 
-### Numerical values
+### `NumericalField`s
 
-### Categorical values
+### `CategoricalField`s
 
-### Datetime / Date values
+### `TImestampField`s
