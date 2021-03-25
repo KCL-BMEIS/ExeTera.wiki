@@ -39,7 +39,25 @@ As with indexed string fields, data is stored as byte arrays in fixed length str
 # 4 characters -> 5 bytes
 ```
 
-## NumericalField`
+### Converting strings to byte arrays
+
+You will typically write data to FixedStringField via a python list or numpy array:
+
+#### List encode
+
+```
+strings = ['a', 'bb', 'ccc', 'dddd', 'eeeee']
+field.data.write([s.encode() for s in strings])
+```
+
+#### Numpy encode
+
+```
+strings = np.asarray(['a', 'bb', 'ccc', 'dddd', 'eeeee'])
+field.data.write(np.char.encode(strings))
+```
+
+## NumericalField
 
 ## CategoricalField
 
