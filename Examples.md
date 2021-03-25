@@ -19,9 +19,19 @@ with Session() as s:
 s = Session()
 ```
 
+### Loading dataset(s)
 
+Once you have a session, the next step is typically to open a dataset.
+Datasets can be opened in one of three modes:
+ * read - the dataset can be read from but not written to
+ * append - the dataset can be read from and written to
+ * write - a new dataset is created (and will overwrite an existing dataset with the same name)
 
-#### Load a hdf5 Dataset and list all of the top level groups
+```
+with Session() as s:
+  ds1 = s.open_dataset('/path/to/my/first/dataset/a_dataset.hdf5', 'r', 'ds1')
+  ds2 = s.open_dataset('/path/to/my/second/dataset/another_dataset.hdf5', 'ds2')
+```
 
 ```
 import h5py
