@@ -11,12 +11,12 @@ ExeTera makes the following datatypes available for use:
 * Categorical values as `CategoricalField` objects
 * DateTime / Date values `TimestampField` objects
 
-### `IndexedStringField`s
+### IndexedStringField
 
-### `FixedStringField`s
+### FixedStringField`
 
-### `NumericalField`s
+### NumericalField`
 
-### `CategoricalField`s
+### CategoricalField
 
-### `TImestampField`s
+### TImestampField
