@@ -12,6 +12,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Importing through code
    * The [ExeTera data schema](Data-Schema)
  * ExeTera classes
+   * Session (coming soon)
    * Dataset (coming soon)
    * DataFrame (coming soon)
    * Field (coming soon)
