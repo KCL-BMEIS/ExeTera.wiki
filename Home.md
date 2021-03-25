@@ -15,7 +15,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Dataset (coming soon)
    * DataFrame (coming soon)
    * Field (coming soon)
- * ExeTera API examples
+ * [ExeTera API examples](Exeter-API-Examples)
    * Basics
    * Extended examples
  * [Using ExeTera with R](Using-ExeTera-With-R)
