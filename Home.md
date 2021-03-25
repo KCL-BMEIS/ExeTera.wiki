@@ -17,6 +17,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Field (coming soon)
  * ExeTera API examples
    * [Basic examples](Basic-Examples)
+   * [Intermediate examples](Intermediate-Examples)
    * Extended examples
  * [Using ExeTera with R](Using-ExeTera-With-R)
  * [Roadmap](Roadmap)
