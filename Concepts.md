@@ -2,9 +2,13 @@ This page covers the basic concepts behind the pipeline and the design decisions
 
 # Basic concepts
 
+## Keys and Values
+
 ExeTera is a piece of software that works with key / value pairs.
 
 Key / value pairs are a common idea in datastores; values are typically anything from a scalar value to many millions of values in an array. Keys are a way to identify one set of values from another. The reason data is organised as key / value pairs is that a dataset composed of many such values is that it is the quickest way to access all or some of the values associated with a small set of keys. This is in contrast with CSV files (and SQL-based relational databases) that organise data so that each element of a collection is stored next to another in memory.
+
+CSV files are what is known as row-oriented datasets. Each value for a given row is contiguous in memory. This creates many problems when processing large datasets because a typical analysis may only want to make use of a small number of the available fields. The ExeTera datastore stores data in a column-oriented fashion, by contrast, which means that all the data for a given field is together in memory. This is typically far more efficient for the vast majority of processing tasks.
 
 ```
 CSV / SQL layout
@@ -30,13 +34,25 @@ Key-Value Store (e.g. ExeTera layout)
  6 v  12    18    24
 ```
 
-# Columnar organisation of data
-
-CSV files are what is known as row-oriented datasets. Each value for a given row is contiguous in memory. This creates many problems when processing large datasets because a typical analysis may only want to make use of a small number of the available fields. The ExeTera datastore stores data in a column-oriented fashion, by contrast, which means that all the data for a given field is together in memory. This is typically far more efficient for the vast majority of processing tasks.
 
 ## Metadata vs. data
 
 ExeTera distinguishes between metadata and data. Metadata is the information about a field except for the actual data values themselves. It is typically much smaller than the actual data and thus is loaded up front when a dataset is opened.
+
+### Examples of Metadata
+
+Consider a field for `Vaccination Status`. `Vaccination Status` has three distinct values that it can take:
+ * 'not_vaccinated'
+ * 'partially_vaccinated'
+ * 'fully_vaccinated'
+
+Such a field may contain data on millions of individuals' vaccinations. As such, the data is stored as a [categorical field](https://github.com/KCL-BMEIS/ExeTera/wiki/Data-Schema#categorical-field). Strings are very expensive values to store when there are many millions of them, and so we prefer to store the data as a more efficient type (typically 8 bit integers). The array of millions of 8 bit integers is the data. We maintain a mapping between the strings and the numbers for the user's convenience
+
+```
+0: not_vaccinated
+1: partially_vaccinated
+2: fully_vaccinated
+```
 
 Data on the other hand, is only loaded when requested by the user or for processing.
 
