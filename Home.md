@@ -20,6 +20,8 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * [Basic examples](Basic-Examples)
    * [Intermediate examples](Intermediate-Examples)
    * Extended examples
+ * ExeTera documentation
+   * ExeTera API documentation is available through [readthedocs](https://exetera.readthedocs.io/en/latest/exetera.html)
  * [Using ExeTera with R](Using-ExeTera-With-R)
  * [Roadmap](Roadmap)
 
