@@ -1,8 +1,6 @@
-# Datatypes
-
 In order to maximise performance, both in terms of processing speed and memory footprint, ExeTera goes to a great deal of effort to use data representations that are as efficient as possible. All of the data in a CSV file is represented as strings, and must be converted to the appropriate datatypes in order to be processed quickly once in an ExeTera datastore.
 
-## ExeTera Datatypes
+# ExeTera Datatypes
 
 ExeTera makes the following datatypes available for use:
 * Variable length (indexed) strings as `IndexedStringField` objects
@@ -11,12 +9,38 @@ ExeTera makes the following datatypes available for use:
 * Categorical values as `CategoricalField` objects
 * DateTime / Date values `TimestampField` objects
 
-### IndexedStringField
+## IndexedStringField
 
-### FixedStringField`
+Indexed strings exist to provide a compact format for storing variable length strings in HDF5. Python / HDF5 through `h5py` doesn't support efficient string storage and so we convert python strings to indexed strings before storing them, resulting in orders of magnitude smaller representation in some cases.
+Indexed strings are composed to two elements, a `uint8` 'value' array containing the byte data of all the strings concatenated together, and an index array indicating where a given entry starts and ends in the 'value' array.
 
-### NumericalField`
+Example:
+Take the following string list
+```
+['The','quick','brown','fox','jumps','over','the','','lazy','','dog']
+```
+This is serialised as follows:
+```
+values = [Thequickbrownfoxjumpsoverthelazydog]
+index = [0,3,8,13,16,21,25,28,28,32,32,35]
+```
+Note that empty strings are stored very efficiently, as they don't require any space in the 'values' array.
 
-### CategoricalField
+### UTF8
+UTF8 strings are encoded into byte arrays before being stored. They are decoded back to UTF8 when reconstituted back into strings when read. This is very expensive in both time and memory when applied to many millions of entries and so should be avoided whenever possible
 
-### TImestampField
+## FixedStringField`
+
+Fixed string fields store each entry as a fixed length byte array. Entries cannot be longer than the number of bytes specified.
+As with indexed string fields, data is stored as byte arrays in fixed length string fields. This means that you need to calculated the fixed size based on the maximum expected bytearray length, rather than string length.
+
+```
+över           -> b'\xc3\xb6ver'
+# 4 characters -> 5 bytes
+```
+
+## NumericalField`
+
+## CategoricalField
+
+## TImestampField
