@@ -80,6 +80,46 @@ c = df['a'] + df['b']
 df['c'] = c
 ```
 
-## 
+## Applying filters to a field
+
+```
+filt = # get a filter from somewhere
+f = # get a field from somewhere
+df # get a dataframe from somewhere
+
+g = f.apply_filter(filt) # in-memory field 'g' produced by performing the filter: 'f' is unchanged
+
+# create a field on dataframe 'df' and then assign to it - the slightly awkward way
+h = f.create_like(df, 'h')
+h = f.apply_filter(filt, h)
+
+# the one-line way
+df['h'] = f.apply_filter(filt)
+
+# destructive, in-field filter
+f.apply_filter(filt, in_place=True)
+```
+
+# Applying indices to a field
+
+```
+inds = # get a filter from somewhere
+f = # get a field from somewhere
+df # get a dataframe from somewhere
+
+g = f.apply_indices(inds) # in-memory field 'g' produced by performing the filter: 'f' is unchanged
+
+# create a field on dataframe 'df' and then assign to it - the slightly awkward way
+h = f.create_like(df, 'h')
+h = f.apply_inds(inds, h)
+
+# the one-line way
+df['h'] = f.apply_indices(inds)
+
+# destructive, in-field filter
+f.apply_indices(inds, in_place=True)
+```
+
+
 
 
