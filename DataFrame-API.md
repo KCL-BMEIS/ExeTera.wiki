@@ -37,7 +37,7 @@ df2 = df1.apply_filter(filt) # creates a new dataframe from the filtered datafra
 df1.apply_filter(filt, in_place=True) # destructively filters the dataframe
 ```
 
-### Reindex all fields in a dataframe
+### Re-index all fields in a dataframe
 
 ```
 df1 = # get a DataFrame from somewhere
