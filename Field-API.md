@@ -55,6 +55,14 @@ f = # get a field from somewhere
 g = f.create_like() # creates an empty field
 ```
 
+## Create a compatible field in a dataframe
+```
+f = # get a field from somewhere
+df = # get a dataframe from somewhere
+f.create_like(df, 'foo')
+new_field = df['foo'] # get the new, empty field
+```
+
 ## Field arithmetic
 
 The following snippet involves the creation of 'memory-based' fields. These are intermediate fields that are the result of performing operations on
@@ -71,5 +79,7 @@ df = # get a dataframe from somewhere
 c = df['a'] + df['b']
 df['c'] = c
 ```
+
+## 
 
 
