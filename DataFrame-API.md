@@ -8,13 +8,23 @@ ExeTera works with [`Datasets`](https://github.com/KCL-BMEIS/ExeTera/wiki/Datase
 
 ## DataFrame usage examples
 
-### Create a new Field
+### Create a new field
 
 ```
-df = #get a DataFrame from somewhere
+df = # get a DataFrame from somewhere
 i_f = df.create_indexed_string('i_foo')
 f_f = df.create_fixed_string('f_foo', 8)
 n_f = df.create_numeric('n_foo', 'int32')
 c_f = df.create_categorical('c_foo', 'int8', {b'a': 0, b'b': 1})
 t_f = df.create_timestamp('t_foo')
 ```
+
+### Copy a field from another dataframe
+
+```
+df1 = # get a DataFrame from somewhere
+df2 = # get another DataFrame from somewhere
+df2['foo'] = df1['foo']
+df2['foobar'] = df2['bar']
+```
+
