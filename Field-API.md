@@ -18,8 +18,17 @@ g = f.create_like() # creates an empty field
 
 ## Field arithmetic
 
-The following snipped shows 
+The following snippet involves the creation of 'memory-based' fields. These are intermediate fields that are the result of performing operations on
+fields that are part of a DataFrame.
+
 ```
 df = # get a dataframe from somewhere
 df['c'] = df['a'] + df['b']
+```
+If we were to modify this snippet so that we wrote the result of the addition operation to a separate variable, then assigned the variable to the dataframe, it would essentially be doing the same thing under the hood
+
+```
+df = # get a dataframe from somewhere
+c = df['a'] + df['b']
+df['c'] = c
 ```
