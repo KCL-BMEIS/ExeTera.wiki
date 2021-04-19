@@ -35,7 +35,15 @@ See below for examples
 Numeric and timestamp fields have the standard set of arithmetic operations that can be applied to them:
  * These are `+`, `-`, `*`, `/`, `//`, `%`, and `divmod`
 
-#
+### Element-wise logical operators
+
+Numeric fields can have logical operations performed on them on an element-wise basis
+ * These are `&`, `|`, `^`
+
+### Comparison operators
+
+Numeric, categorical and timestamp fields have comparison operations that can be applied to them:
+ * These are `<`, `<=`, `==`, `|=`, `>=`, `>`
 
 
 # Field usage examples
