@@ -53,7 +53,7 @@ with Session() as s:
 A typical ExeTera datastore is partitioned into logical tables representing a collection of closely related fields. This can be viewed as being very similar to a SQL data table or a pandas DataFrame.
 ```
 with Session() as s:
-  ds = s.open_datset('/path/to/dataset.hdf5', 'r', 'ds')
+  ds = s.open_dataset('/path/to/dataset.hdf5', 'r', 'ds')
 
   # list the tables present in this dataset
   for k in ds.keys():
