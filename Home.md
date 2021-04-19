@@ -15,7 +15,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * [Session](Session-API)
    * [Dataset](Dataset-API)
    * [DataFrame](DataFrame-API)
-   * [Field](Field-API) (coming soon)
+   * [Field](Field-API)
  * ExeTera API examples
    * Pre 0.5
      * [Basic examples](Basic-Examples-Legacy)
