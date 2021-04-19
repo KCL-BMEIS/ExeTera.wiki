@@ -28,3 +28,11 @@ df2['foo'] = df1['foo']
 df2['foobar'] = df2['bar']
 ```
 
+### Apply a filter to all fields in a dataframe
+
+```
+df1 = # get a DataFrame from somewhere
+filt = # get a filter from somewhere
+df2 = df1.apply_filter(filt) # creates a new dataframe from the filtered dataframe
+df1.apply_filter(filt, in_place=True) # destructively filters the dataframe
+```
