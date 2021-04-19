@@ -83,7 +83,7 @@ df['c'] = c
 ## Applying filters to a field
 
 ```
-filt = # get a filter from somewhere
+inds = # get indices from somewhere
 f = # get a field from somewhere
 df # get a dataframe from somewhere
 
