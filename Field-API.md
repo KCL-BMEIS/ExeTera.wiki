@@ -100,14 +100,14 @@ df['h'] = f.apply_filter(filt)
 f.apply_filter(filt, in_place=True)
 ```
 
-# Applying indices to a field
+## Applying indices to a field
 
 ```
 inds = # get a filter from somewhere
 f = # get a field from somewhere
 df # get a dataframe from somewhere
 
-g = f.apply_indices(inds) # in-memory field 'g' produced by performing the filter: 'f' is unchanged
+g = f.apply_indices(inds) # in-memory field 'g' produced by performing the index: 'f' is unchanged
 
 # create a field on dataframe 'df' and then assign to it - the slightly awkward way
 h = f.create_like(df, 'h')
@@ -116,10 +116,31 @@ h = f.apply_inds(inds, h)
 # the one-line way
 df['h'] = f.apply_indices(inds)
 
-# destructive, in-field filter
+# destructive, in-field reindexing
 f.apply_indices(inds, in_place=True)
 ```
 
+## Applying spans to a field
+
+```
+session = # the Session object
+s = # field from which we will obtain spans (typically a primary key)
+f = # get a field from somewhere
+df # get a dataframe from somewhere
+
+spans = session.get_spans(s)
+g = f.apply_spans_max(spans) # in-memory field 'g' produced by performing the span appliation: 'f' is unchanged
+
+# create a field on dataframe 'df' and then assign to it - the slightly awkward way
+h = f.create_like(df, 'h')
+h = f.apply_spans_max(spans, h)
+
+# the one-line way
+df['h'] = f.apply_spans_max(spans)
+
+# destructive, in-field span application
+f.apply_spans_max(spans, in_place=True)
+```
 
 
 
