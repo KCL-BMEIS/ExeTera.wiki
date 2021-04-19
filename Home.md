@@ -12,7 +12,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * Importing through code
    * The [ExeTera data schema](Data-Schema)
  * Key ExeTera classes
-   * [Session](Session-API) (coming soon)
+   * [Session](Session-API)
    * [Dataset](Dataset-API) (coming soon)
    * [DataFrame](DataFrame-API) (coming soon)
    * [Field](Field-API) (coming soon)
