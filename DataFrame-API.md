@@ -6,6 +6,8 @@ The ExeTera `DataFrame` object is intended to be familiar to users of Pandas, al
 ExeTera works with [`Datasets`](https://github.com/KCL-BMEIS/ExeTera/wiki/Dataset-API), which are backed up by physical key-value HDF5 datastores on drives, and, as such, there are necessarily some differences between the Pandas `DataFrame`:
  * Pandas DataFrames enforce that all Series ([`Fields`](https://github.com/KCL-BMEIS/ExeTera/wiki/Field-API) in ExeTera terms) are the same length. ExeTera doesn't require this, but there are then operations that do not make sense unless all fields are of the same length. ExeTera allows DataFrames to have fields of different lengths because the operation to apply filters and so for to a DataFrame would run out of memory on large DataFrames
 
+ExeTera DataFrames are new with the 0.5 release of ExeTera and do not yet support all of the operations that Panda DataFrames support. This functionality will be augmented in future releases.
+
 ## DataFrame usage examples
 
 ### Create a new field
