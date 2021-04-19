@@ -13,8 +13,8 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * The [ExeTera data schema](Data-Schema)
  * Key ExeTera classes
    * [Session](Session-API)
-   * [Dataset](Dataset-API) (coming soon)
-   * [DataFrame](DataFrame-API) (coming soon)
+   * [Dataset](Dataset-API)
+   * [DataFrame](DataFrame-API)
    * [Field](Field-API) (coming soon)
  * ExeTera API examples
    * Pre 0.5
