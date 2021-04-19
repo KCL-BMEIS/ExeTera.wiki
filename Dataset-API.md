@@ -4,7 +4,7 @@ ExeTera works with HDF5 datasets under the hood, and the `Dataset` class is the 
 
 Datasets are in turn used to create, access and delete [`DataFrame`](https://github.com/KCL-BMEIS/ExeTera/wiki/DataFrame-API)s. Each `DataFrame` is a top-level HDF5 group that is intended to be very much like and familiar to the [Pandas DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html).
 
-## DataFrame usage examples
+## Dataset usage examples
 
 ### Create a new dataframe
 
