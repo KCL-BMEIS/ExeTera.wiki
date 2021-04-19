@@ -50,3 +50,8 @@ with Session() as s:
 
   s.close_dataset('ds1')
 ```
+# Field Operations
+
+`Session` has a number of operations that can be carried out on [`Field`](https://github.com/KCL-BMEIS/ExeTera/wiki/Field-API) objects. These operations fall into two main categories:
+1. Operations that don't clearly 'belong' to a given Field, such as merging
+2. Operations that are now supported by `Field` and [`DataFrame`](https://github.com/KCL-BMEIS/ExeTera/wiki/DataFrame-API) but were not in legacy versions, and are maintained for backward compatibility
