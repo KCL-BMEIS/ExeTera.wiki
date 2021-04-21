@@ -66,6 +66,36 @@ with Session() as s:
 DataFrames are designed with Pandas users in mind and have been created to explicitly be as close to Pandas as possible, given the differences between Pandas and ExeTera and how they represent data under the hood.
 DataFrames have a rich API that allows you to add, access and remove fields, as well as operations that can be carried out across all of the fields in the data frame.
 
+### Basic DataFrame manipulation
+
+```
+ds = # get a dataset from somewhere
+df = ds['a_dataframe']
+
+df2 = s.create_dataframe('another_dataframe') # create an empty dataframe
+
+ds['a_copy'] = df # copy a dataframe
+```
+
+### Adding and removing fields
+```
+ds = # get a dataset from somewhere
+df = ds.create_dataframe('a_dataframe')
+
+# create a set of (empty) fields
+i_f = df.create_indexed_string('an_indexed_string_field')
+f_f = df.create_fixed_string('a_fixed_string_field', 10)
+n_f = df.create_numeric('a_numeric_field', 'int32')
+c_f = df.create_categorical('a_categorical_field', 'int8', {0: b'a', 1: b'b'})
+t_f = df.create_timestamp('a_timestamp_field')
+
+# move / copy fields for assignment
+df2 = ds['another_dataframe']
+df3 = ds['yet_another_dataframe']
+df2['b'] = df2['a'] # rename a field by assigning it
+print('a' in df2) # -> False
+df2['c'] = df3['c'] # copy a field between datasets
+
 ## Fields
 
 ### Get a field
