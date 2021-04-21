@@ -101,12 +101,13 @@ df2['c'] = df3['c'] # copy a field between datasets
 
 ### Get a field
 The field being loaded must represent a valid field (see [Concepts](Concepts))
-```
-r = session.get(dataset['patient_id'])
-print(len(r)) # writes out the length of the field without loading the values
-```
 
----
+Getting fields has now been simplified. You can still call session.get, but it is simpler to fetch it directly from a DataFrame.
+
+```
+f = ds['a_field']
+print(len(f))
+```
 
 ### Load all of the data for a field
 ```
@@ -114,7 +115,6 @@ r = session.get(dataset['patient_id'])
 values = r.data[:]
 ```
 
----
 
 ### Create a field
 ```
