@@ -17,6 +17,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * [DataFrame](DataFrame-API)
    * [Field](Field-API)
  * ExeTera API examples
+ * [ChangeLog](ChangeLog)
    * Pre 0.5
      * [Basic examples](Basic-Examples-Legacy)
      * [Intermediate examples](Intermediate-Examples-Legacy)
