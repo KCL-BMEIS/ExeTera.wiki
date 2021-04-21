@@ -1,6 +1,6 @@
 # Basic Examples
 
-These examples are focussed on getting you started with simple operations such as opening one or more datasets through the `Session` object, reading and writing fields, and how to manage your datasets when working with `ExeTera`
+As of ExeTera version 0.5.0, the API and its usage has changed dramatically, with usability and familiarity to users of Pandas being our primary goal. These updated examples are focussed on getting you started with simple operations such as creating, opening and interacting with `DataSets`, `DataFrames` and `Fields`.
 
 ## Sessions
 
@@ -48,9 +48,9 @@ with Session() as s:
   s.close_dataset('ds1')
 ```
 
-## Groups
+## DataSet
 
-A typical ExeTera datastore is partitioned into logical tables representing a collection of closely related fields. This can be viewed as being very similar to a SQL data table or a pandas DataFrame.
+Datasets are the object that maps to a given ExeTera datastore. When you open a dataset, it is a DataSet object that you get back. This can in turn be used to create, modify and delete DataFrames in the datastore.
 ```
 with Session() as s:
   ds = s.open_dataset('/path/to/dataset.hdf5', 'r', 'ds')
@@ -60,6 +60,11 @@ with Session() as s:
     print(k)
 
 ```
+
+## DataFrame
+
+DataFrames are designed with Pandas users in mind and have been created to explicitly be as close to Pandas as possible, given the differences between Pandas and ExeTera and how they represent data under the hood.
+DataFrames have a rich API that allows you to add, access and remove fields, as well as operations that can be carried out across all of the fields in the data frame.
 
 ## Fields
 
