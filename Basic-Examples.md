@@ -120,10 +120,24 @@ print(len(f.data))
 ### Load all of the data for a field
 When you need to access the underlying data directly, you can do so through the `data` property:
 ```
-r = session.get(dataset['patient_id'])
-values = r.data[:]
+f = # get a field from somewhere
+values = f.data[:]
+```
+Note that indexed string fields have two properties that allow you to access the underlying indices and values. Indexed string fields can still have their data accessed through the `data` property, but this is a very slow and expensive operation when perform on a large field.
+```
+f = # get a field from somewhere
+indices, values = f.indices[:], f.values[:]
+# Note that indices and values are not the same length as the length reported through
 ```
 
+### Performing operations on fields
+New to ExeTera 0.5 is the ability to perform many operations directly on fields that previously required you to fetch the underlying data.
+```
+df['c'] = df['a'] + df['b']
+
+z = df['x'] / df['y']
+df['z'] = z * 2
+```
 
 ### Create a field
 ```
