@@ -105,11 +105,20 @@ The field being loaded must represent a valid field (see [Concepts](Concepts))
 Getting fields has now been simplified. You can still call session.get, but it is simpler to fetch it directly from a DataFrame.
 
 ```
-f = ds['a_field']
+df = # get a dataframe from somewhere
+f = df['a_field']
+```
+
+### Getting the length of a field
+This can be done one of two ways. You can either ask the field for its length directly or get it from the fields 'data' property:
+```
+f = # get a field from somewhere
 print(len(f))
+print(len(f.data))
 ```
 
 ### Load all of the data for a field
+When you need to access the underlying data directly, you can do so through the `data` property:
 ```
 r = session.get(dataset['patient_id'])
 values = r.data[:]
