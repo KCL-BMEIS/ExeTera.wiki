@@ -95,6 +95,7 @@ df3 = ds['yet_another_dataframe']
 df2['b'] = df2['a'] # rename a field by assigning it
 print('a' in df2) # -> False
 df2['c'] = df3['c'] # copy a field between datasets
+```
 
 ## Fields
 
