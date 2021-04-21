@@ -127,8 +127,8 @@ Note that indexed string fields have two properties that allow you to access the
 ```
 f = # get a field from somewhere
 indices, values = f.indices[:], f.values[:]
-# Note that indices and values are not the same length as the length reported through
 ```
+Note that indices and values are not the same length as the length reported through `len(f)` or `len(f.data)`.
 
 ### Performing operations on fields
 New to ExeTera 0.5 is the ability to perform many operations directly on fields that previously required you to fetch the underlying data.
