@@ -45,7 +45,7 @@ Changing sorted order can be done in one of two ways:
 Either way, you must specify how you want the fields to be sorted. This is done through selecting the fields
 to be sorted on. You can select one or more fields and the fields will be applied in order
 
-## Sorting with sort_on
+## Sorting with `sort_on`
 
 Session.sort_on is provided for when you want to sort all of the fields in a group. You can sort in-place
 or you can sort and add the resulted sorted fields to a destination group
