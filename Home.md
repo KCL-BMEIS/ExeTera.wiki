@@ -23,6 +23,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
    * 0.5 onwards
      * [Basic examples](Basic-Examples)
      * [Intermediate examples](Intermediate-Examples)
+     * [How to update your code](Main-Difference-0.5)
      * Extended examples
  * ExeTera documentation
    * This Wiki!
