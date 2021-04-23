@@ -1,10 +1,10 @@
-## Intermediate - Legacy (pre 0.5)
+# Intermediate - Legacy (pre 0.5)
 
-#### Thinking in numpy
+## Thinking in numpy
 
 The most important thing to understand when working with readers is that, once you have read the data from a reader, it is in a numpy ndarray and all of the good practices of working with numpy arrays applies. In particular, performance is massively affected by dropping out of numpy for any reason (iterating loops explicitly, for example).
 
-#### Combining filters - awkward way
+## Combining filters - awkward way
 ```
 foo = session.get(file['foo']).data[:] # a numeric value
 bar = session.get(file['bar']).data[:] # a boolean value
@@ -22,7 +22,7 @@ for r in len(result):
 result.write(result_)
 ```
 
-#### Combining filters - numpy way
+## Combining filters - numpy way
 ```
 foo = session.get(file['foo']).data[:] # a numeric value
 bar = session.get(file['bar']).data[:] # a boolean value
@@ -30,14 +30,44 @@ result = session.create_numeric(file, 'result', 'bool')
 result.write((rfoo == 1) & (rbar == False))
 ```
 
-#### Sorting
+# Sorting
 
-Sorting is done for you by `hystorex process` so that the data is organised as follows:
- * Patients - 'created_at'
- * Assessments - ('patient_id', 'created_at') - this means that all of the assessments for a given patient are grouped together
- * Tests - ('patient_id', 'created_at') - this means that all of the tests for a given patient are grouped together
+Putting your data into the most appropriate order is very important for scaling of complex operations.
+Certain operations in ExeTera require that the data is presented in sorted order in order to be able
+to run correctly:
+ * ordered_merges
+ * generation and application of spans
 
-If you want to change the sorted order it is done as follows:
+Changing sorted order can be done in one of two ways:
+ 1. Session.sort_on
+ 2. session.dataset_sort_index followed by session.apply_index
+
+Either way, you must specify how you want the fields to be sorted. This is done through selecting the fields
+to be sorted on. You can select one or more fields and the fields will be applied in order
+
+## Sorting with sort_on
+
+Session.sort_on is provided for when you want to sort all of the fields in a group. You can sort in-place
+or you can sort and add the resulted sorted fields to a destination group
+
+### Sorting in place
+
+```
+    # sort in place
+    session.sort_on(source_group, source_group, ('id',), write_mode='overwrite')
+```
+
+### Sorting to another group
+
+```
+    # source to a destination group
+    session.sort_on(source_group, dest_group, ('foreign_key', 'created_at'))
+```
+
+## Sorting with `dataset_sort_index`
+
+When sorting with `dataset_sort_index` we first get the permutation of the current indices to the sorted order.
+We can then apply this to each of the fields that we want to reorder, as follows
 
 ```
     index = session.dataset_sort_index(session.get(src['foo']), session.get(src['bar']))
@@ -50,9 +80,9 @@ If you want to change the sorted order it is done as follows:
       session.apply_index(index, src[f], src[f]) 
 ```
 
-#### Joining / merging - recommended way
+## Joining / merging - recommended way
 
-HyStore has `merge_left`, `merge_right` and `merge_inner` functions that provide pandas-like merge functionality.
+ExeTera has `merge_left`, `merge_right` and `merge_inner` functions that provide pandas-like merge functionality.
 
 ```
 id = session.get(patients['id'])
@@ -90,9 +120,10 @@ a_counts = session.create_numeric(patients, 'a_counts', 'uint32')
 
 session.join(pids, fkey, aggregated_counts, a_counts)
 ```
-### Advanced
 
-#### Use of Session.process
+# Advanced
+
+## Use of Session.process
 
 Session.process provides scalability in the case that even a few individual fields are too large to fit in memory. Given a set of readers and writers, it internally iterates over subsets of readers and writers, applying a predicate that you supply to be run on each chunk in turn
 
@@ -108,7 +139,7 @@ session.process({'foo': foo}, {'bar': bar}, multiply_by_2)
 
 ```
 
-#### It is often a sensible approach to write derived values to a second datastore. This approach allows you to easily separate your derived results from standard data and saves space as your initial datastore can be used for multiple implementation
+## It is often a sensible approach to write derived values to a second datastore. This approach allows you to easily separate your derived results from standard data and saves space as your initial datastore can be used for multiple implementation
 ```
 with h5py.File(args.source, 'r') as src:
   with h5py.File(args.dest, 'w') as dest: # recreate dest from scratch
