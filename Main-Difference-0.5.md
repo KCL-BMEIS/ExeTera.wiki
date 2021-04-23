@@ -16,7 +16,7 @@ with Session() as s:
     field = df.create_numeric('a_numeric_field', 'int32')
 ```
 
-## 2, Move / copy fields without careing underlying data
+## 2, Move / copy fields without careing about underlying data
 before:
 ```
 field_1 = ...
@@ -47,7 +47,7 @@ df.create_numeric('field_c', 'int32')
 df.apply_filter(filter)
 ```
 
-## 4, Field operations
+## 4, Operations on field directly
 before:
 ```
 result = df['a'].data[:] + df['b'].data[:]
