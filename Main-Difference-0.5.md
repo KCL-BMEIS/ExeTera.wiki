@@ -1,4 +1,6 @@
-## 1, Creating fields: 
+ExeTera 0.5 is fully backward compatible, so you do not have to change your scripts. However, here are some new ways of doing things in 0.5 so that you can entirely focus on the analysis. 
+
+## 1, Creating fields using dataframe: 
 
 before:
 ```
