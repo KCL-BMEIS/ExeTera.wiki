@@ -1,3 +1,9 @@
+### v0.5.1 -> 0.5.2
+ * BugFix: DataStore.get_spans returning None when passed Readers in legacy scripts. Functionality has been restored from v0.4
+
+### v0.5.0 -> 0.5.1
+ * TODO
+
 ### v0.4 -> v0.5
 
  * Major changes to API
