@@ -2,7 +2,7 @@
  * BugFix: DataStore.get_spans returning None when passed Readers in legacy scripts. Functionality has been restored from v0.4
 
 ### v0.5.0 -> 0.5.1
- * TODO
+ * Feature: DataFrame.rename function added; allows renaming of one or more fields within a dataframe
 
 ### v0.4 -> v0.5
 
