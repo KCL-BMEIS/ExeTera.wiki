@@ -27,7 +27,7 @@ result.write(result_)
 foo = session.get(file['foo']).data[:] # a numeric value
 bar = session.get(file['bar']).data[:] # a boolean value
 result = session.create_numeric(file, 'result', 'bool')
-result.write((rfoo == 1) & (rbar == False))
+result.write((foo == 1) & (bar == False))
 ```
 
 # Sorting
