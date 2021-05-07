@@ -97,7 +97,7 @@ This operation creates a new dataframe and writes the filtered fields to it.
 ds = # get a dataset from somewhere
 df_foo = ds['foo']
 df_bar = ds.create_dataframe('bar')
-df.apply_filter(df_foo['foobar'] > 4, df_bar)
+df_foo.apply_filter(df_foo['foobar'] > 4, df_bar)
 ```
 
 
