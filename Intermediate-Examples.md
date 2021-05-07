@@ -151,8 +151,15 @@ We can then apply this to each of the fields that we want to reorder, as follows
 
     index = session.dataset_sort_index((ds['foo']['a'],))
 
+    # apply indices in place
+
     ds['foo'].apply_index(index)
 
+
+    # apply indices to a destination dataframe
+
+    ds.create_dataframe('bar')
+    ds['foo'].apply_index(index, ds['bar'])
 ```
 
 # Joining / merging
