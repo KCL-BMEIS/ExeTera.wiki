@@ -110,29 +110,35 @@ to run correctly:
  * generation and application of spans
 
 Changing sorted order can be done in one of two ways:
- 1. Session.sort_on
- 2. session.dataset_sort_index followed by session.apply_index
+ 1. session.sort_on
+ 2. session.dataset_sort_index followed by DataFrame.apply_index or Field.apply_index
 
 Either way, you must specify how you want the fields to be sorted. This is done through selecting the fields
-to be sorted on. You can select one or more fields and the fields will be applied in order
+to be sorted on. You can select one or more fields and the fields will be applied in order. For both methods,
+you can specify one or more fields on which the data should be sorted (for example, 'user_id' and 'entry_date').
 
 ## Sorting with `sort_on`
 
-Session.sort_on is provided for when you want to sort all of the fields in a group. You can sort in-place
-or you can sort and add the resulted sorted fields to a destination group
+Session.sort_on is provided for when you want to sort all of the fields in a dataframe. You can sort in-place
+or you can sort and add the resulted sorted fields to a destination dataframe
 
 ### Sorting in place
 
+Note: sorting in place is a destructive operation, as each dataframe is backed up by a dataset and this gets
+changed when the sorted order changes. You may prefer to write the sorted data to a new dataframe instead
 ```
     # sort in place
-    session.sort_on(source_group, source_group, ('id',), write_mode='overwrite')
+    ds = # a dataset from somewhere
+    session.sort_on(ds['foo'], ds['foo'], ('a_key_name',))
 ```
 
-### Sorting to another group
+### Sorting to another dataframe
 
 ```
     # source to a destination group
-    session.sort_on(source_group, dest_group, ('foreign_key', 'created_at'))
+    ds = # a dataset from somewhere
+    ds.create_dataframe('bar')
+    session.sort_on(ds['foo'], ds['bar'], ('a_key_name'))
 ```
 
 ## Sorting with `dataset_sort_index`
@@ -141,14 +147,12 @@ When sorting with `dataset_sort_index` we first get the permutation of the curre
 We can then apply this to each of the fields that we want to reorder, as follows
 
 ```
-    index = session.dataset_sort_index(session.get(src['foo']), session.get(src['bar']))
-    fields_to_sort = ('boo', 'far', 'boofar')
-    for f in fields_to_sort:
-      session.apply_index(index, session.get(src[f]), session.create_like(src[f], dest, f))
+    ds = # a dataset from somewhere
 
-    # alternatively, you can apply the index destructively to a field
-    for f in fields_to_sort:
-      session.apply_index(index, src[f], src[f]) 
+    index = session.dataset_sort_index((ds['foo']['a'],))
+
+    ds['foo'].apply_index(index)
+
 ```
 
 # Joining / merging
