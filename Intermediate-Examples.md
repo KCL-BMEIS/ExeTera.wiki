@@ -153,41 +153,18 @@ We can then apply this to each of the fields that we want to reorder, as follows
 
 # Joining / merging
 
-ExeTera has `merge_left`, `merge_right` and `merge_inner` functions that provide pandas-like merge functionality.
+ExeTera provides functions that provide pandas-like merge functionality on `DataFrame` instances.
+We have made this operation as familiar as possible to Pandas users, but there are a couple of 
+differences that we should highlight:
+ * `merge` is provided as a function in the `dataframe` unit, rather than as a member function on `DataFrame` instances
+ * `merge` takes three dataframe arguments, `left`, `right` and `dest`. This is due to the fact that DataFrames are always
+   backed up by a datastore and so rather than create an in-memory destination dataframe, the resulting merged fields must
+   be written to a dataframe of your choosing.
+   * Note, this can either be a separate dataframe or it can be the dataframe that you are merging to (typically `left` in the case of a "left" merge and `right` in the case of a "right" merge
+ * `merge` takes a number of optional hint fields that can save time when working with large datasets. These specify whether the keys are unique or ordered and allow the merge to occur without first checking this
+   * `merge` has a number of highly scalable algorithms that can be used when the key data is sorted and / or unique.
+
 
 ```
-id = session.get(patients['id'])
-patient_id = session.get(assessments['patient_id']
-age = session.get(patient['age'])
-height = session.get(patient['height'])
-assessment_age = session.create_like(patients['age'], assessments, 'age') 
-assessment_height = session.create_like(patients['height'], assessments, 'height')
-s.merge_left(patient_id, id, right_fields=(age, height), right_writers=(assessment_age, assessment_height))
-```
 
-## Joining / merging - old way
-
-Steps for carrying out joins
-* Requires primary key and foreign key
-  * primary key for this example is patients.id
-  * foreign key for this example is assessments.patient_id
-* Generate a set of indices for the foreign key (`get_index`)
-  * Note, the data must be sorted so that data is sorted primarily on foreign key
-* Perform the join given a field in the destination space (required for length), an aggregation function, and the foreign key (`join`)
-
-```
-# Example, get assessment count per patient
-
-# create the foreign key
-pids = session.get(patients['id'])
-apids = session.get(assessments['patient_id'])
-wfkey = datastore.create_numeric(assessments, 'fkey', 'int64')
-
-session.get_index(pids, apids, wfkey)
-
-# join
-fkey = session.get(assessments['fkey'])
-a_counts = session.create_numeric(patients, 'a_counts', 'uint32')
-
-session.join(pids, fkey, aggregated_counts, a_counts)
 ```
