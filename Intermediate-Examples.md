@@ -8,6 +8,7 @@ The most important thing to understand when working with the underlying data is 
 ## Combining filters - not recommended
 ```
 df # a dataframe containing the fields of interest
+
 foo = df['foo']
 bar = df['bar']
 
@@ -36,6 +37,7 @@ df.create_numeric('result', 'bool').data.write(result)
 # we recommend this approach in general
 
 df # a dataframe containing the fields of interest
+
 foo = df['foo']
 bar = df['bar']
 df['result'] = (foo == 1) & (bar == False)
@@ -56,6 +58,8 @@ There are still circumstances in which it may be better to fetch the underlying 
 One such example is if you are checking the same value multiple times:
 
 ```
+df # a dataframe containing the fields of interest
+
 # one read of foo from storage
 
 foo_ = df['foo'].data[:]
