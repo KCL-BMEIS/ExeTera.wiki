@@ -72,6 +72,35 @@ df.create_numeric('result', 'bool').data.write(result)
 df['result'] = (df['foo'] == 4) | (df['foo'] == 3)
 ```
 
+# Filtering
+
+Filtering is performed through the use of the `apply_filter` function. This can be performed on
+individual fields or at a dataframe level. `apply_filter` applies the filter on data rows.
+
+## Filter a dataframe
+Note, this operation is destructive. It will overwrite the contents of the existing dataframe in storage.
+```
+df = # get a dataframe from somewhere
+
+# apply a filter to the dataframe
+
+filt = df['foo'] > 4
+df.apply_filter(filt)
+
+```
+
+## Filter a dataframe, preserving the source dataframe
+
+This operation creates a new dataframe and writes the filtered fields to it.
+
+```
+ds = # get a dataset from somewhere
+df_foo = ds['foo']
+df_bar = ds.create_dataframe('bar')
+df.apply_filter(df_foo['foobar'] > 4, df_bar)
+```
+
+
 # Sorting
 
 Putting your data into the most appropriate order is very important for scaling of complex operations.
