@@ -5,30 +5,46 @@
 ExeTera provides a rich and growing set of operations that can be carried out directly on Fields rather than having to fetch the underlying data. There are still some times that you may need to fetch the underlying data directly. If you need to do so, it is important to understand that the underlying arrays returned by `data` are numpy arrays (excepting for indexed string fields which returns a list of strings).
 The most important thing to understand when working with the underlying data is that it is in a numpy ndarray and all of the good practices of working with numpy arrays applies. In particular, performance is massively affected by dropping out of numpy for any reason (iterating loops explicitly, for example).
 
-## Combining filters - awkward way
+## Combining filters - not recommended
 ```
-foo = session.get(file['foo']).data[:] # a numeric value
-bar = session.get(file['bar']).data[:] # a boolean value
-result = session.create_numeric(file, 'result', 'bool')
+df # a dataframe containing the fields of interest
+foo = df['foo']
+bar = df['bar']
 
-# terrible way - very slow
+# terrible way - very slow as we are are reading each element from storage in turn
+result = np.zeros(len(foo), dtype=bool)
 for i in len(foo):
-  result.write_part(foo[i] == 1 and bar[i] is False)
-result.complete()
+  result = foo.data[i] == 1 and bar.data[i] is False
+df.create_numeric('result', 'bool').data.write(result)
 
-# better but still slow
-result_= np.zeros(len(foo), dtype=np.bool)
-for r in len(result):
-  result_[r] = foo[r] == 1 and bar[r] is False
-result.write(result_)
+# better but still slow as explicit iteration in numpy is discouraged
+result = np.zeros(len(foo), dtype=bool)
+foo_ = foo.data[:]
+bar_ = bar.data[:]
+for i in len(foo):
+  result[i] = foo[r] == 1 and bar[r] is False
+df.create_numeric('result', 'bool').data.write(result)
 ```
 
-## Combining filters - numpy way
+## Combining filters - recommended
 ```
-foo = session.get(file['foo']).data[:] # a numeric value
-bar = session.get(file['bar']).data[:] # a boolean value
-result = session.create_numeric(file, 'result', 'bool')
-result.write((foo == 1) & (bar == False))
+# we can make use of fields directly rather than fetching the underlying numpy arrays
+# we recommend this approach in general
+
+df # a dataframe containing the fields of interest
+foo = df['foo']
+bar = df['bar']
+df['result'] = (foo == 1) & (bar == False)
+
+# or just
+
+df['result'] = (df['foo'] == 1) & (df['bar'] == False)
+
+# fetching numpy arrays
+
+foo_ = df['foo'].data[:]
+bar_ = df['bar'].data[:]
+df.create_numeric('result', 'bool').data.write((foo_ == 1) & (bar_ == False))
 ```
 
 # Sorting
