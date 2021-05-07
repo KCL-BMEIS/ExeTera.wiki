@@ -166,5 +166,9 @@ differences that we should highlight:
 
 
 ```
-
+ds = # a dataset fetched from somewhere
+left = # a dataframe
+right = # another dataframe
+dest = ds.create_dataframe('merged')
+merge(left, right, dest, left_on='a_key_in_left', right_on='a_key_in_right', how='left')
 ```
