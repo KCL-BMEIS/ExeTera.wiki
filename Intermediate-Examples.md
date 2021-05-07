@@ -11,13 +11,17 @@ df # a dataframe containing the fields of interest
 foo = df['foo']
 bar = df['bar']
 
+
 # terrible way - very slow as we are are reading each element from storage in turn
+
 result = np.zeros(len(foo), dtype=bool)
 for i in len(foo):
   result = foo.data[i] == 1 and bar.data[i] is False
 df.create_numeric('result', 'bool').data.write(result)
 
+
 # better but still slow as explicit iteration in numpy is discouraged
+
 result = np.zeros(len(foo), dtype=bool)
 foo_ = foo.data[:]
 bar_ = bar.data[:]
@@ -40,11 +44,28 @@ df['result'] = (foo == 1) & (bar == False)
 
 df['result'] = (df['foo'] == 1) & (df['bar'] == False)
 
+
 # fetching numpy arrays
 
 foo_ = df['foo'].data[:]
 bar_ = df['bar'].data[:]
 df.create_numeric('result', 'bool').data.write((foo_ == 1) & (bar_ == False))
+```
+
+There are still circumstances in which it may be better to fetch the underlying numpy arrays.
+One such example is if you are checking the same value multiple times:
+
+```
+# one read of foo from storage
+
+foo_ = df['foo'].data[:]
+result = np.where(np.logical_or(foo_ == 4, foo_ == 3), True, False)
+df.create_numeric('result', 'bool').data.write(result)
+
+
+# two reads of foo from storage
+
+df['result'] = (df['foo'] == 4) | (df['foo'] == 3)
 ```
 
 # Sorting
