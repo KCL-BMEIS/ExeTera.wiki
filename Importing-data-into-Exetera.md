@@ -1,8 +1,7 @@
-# Importing data into Exetera
 The ExeTera allows you to import data from CSV sources into HDF5, a columnar data
 format more suited to performing analytics. 
 
-## Importing via the exetera import command
+# Importing via the exetera import command
 Example:
 ```
 exetera import
@@ -27,7 +26,7 @@ exetera import
  * `-x/--exclude`: If set, filters out the fields in this list.
 
 
-## Importing through code
+# Importing through code
 
 ```python
 from exetera.core.session import Session
