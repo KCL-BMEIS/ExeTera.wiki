@@ -12,7 +12,7 @@ exetera import
 --exclude "tests:(country_code)"
 ```
 
-### Arguments
+## Arguments
  * `-s/--schema`: The location and name of the schema file
  * `-te/--territories`: If set, this only imports the listed territories. If left unset, all
    territories are imported
