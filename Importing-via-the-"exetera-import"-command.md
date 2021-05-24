@@ -1,4 +1,4 @@
-## exetera import
+# exetera import
 ```
 exetera import
 -s path/to/covid_schema.json \
@@ -7,3 +7,16 @@ exetera import
 --include "patients:(id,country_code,blood_group), assessments:(id,patient_id,chest_pain)"
 --exclude "tests:(country_code)"
 ```
+
+## Arguments
+ * `-s/--schema`: The location and name of the schema file
+ * `-te/--territories`: If set, this only imports the listed territories. If left unset, all
+   territories are imported
+ * `-i/--inputs` : A comma separated list of 'name:file' pairs. This should be put in parentheses if it contains any
+  whitespace. See the example above.
+ * `-o/--output_hdf5`: The path and name to where the resulting hdf5 dataset should be written
+ * `-ts/--timestamp`: An override for the timestamp to be written
+   (defaults to `datetime.now(timezone.utc)`)
+ * `-w/--overwrite`: If set, overwrite any existing dataset with the same name; appends to existing dataset otherwise
+ * `-n/--include`: If set, filters out all fields apart from those in the list.
+ * `-x/--exclude`: If set, filters out the fields in this list.
