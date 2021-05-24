@@ -9,7 +9,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
  * [Datatypes](Datatypes)
  * [Importing data into Exetera](Importing-data-into-Exetera)
    * [Importing via the `exetera import` command](Importing-data-into-Exetera#importing-via-the-exetera-import-command)
-   * [Importing through code](Importing-through-code)
+   * [Importing through code](Importing-data-into-Exetera#importing-through-code)
    * The [ExeTera data schema](Data-Schema)
  * Key ExeTera classes
    * [Session](Session-API)
