@@ -8,7 +8,7 @@ This wiki contains pages on a number of topics that should help you get up to sp
  * [Concepts](Concepts)
  * [Datatypes](Datatypes)
  * Importing data into Exetera
-   * Importing via the `exetera import` command
+   * [Importing via the `exetera import` command](Importing via the `exetera import` command)
    * Importing through code
    * The [ExeTera data schema](Data-Schema)
  * Key ExeTera classes
