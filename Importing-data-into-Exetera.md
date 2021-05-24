@@ -37,3 +37,5 @@ with Session() as s:
 
     # code...
 ```
+
+See the wiki for detailed examples of how to interact with the hdf5 datastore.
