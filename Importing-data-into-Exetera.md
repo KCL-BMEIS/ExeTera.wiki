@@ -27,7 +27,7 @@ exetera import
 
 
 # Importing through code
-
+Example
 ```python
 from exetera.core.session import Session
 
