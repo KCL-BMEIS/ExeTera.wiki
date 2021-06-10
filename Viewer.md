@@ -30,9 +30,11 @@ The Mask consists of an index-filter and a column-filter to determine what conte
 
 ### Create dataframe viewer
 
-`view = Viewer(df)`
-
 `mask = ViewerMask(np.where(num.data[:] > 3), np.array(['num']))`
+
+`view = Viewer(df, mask)`
+
+Or you can change the mask afterwards:
 
 `view.mask = mask`
 
@@ -46,4 +48,6 @@ The Mask consists of an index-filter and a column-filter to determine what conte
 
 `view[1:3, 'num']  # partial from a specific column` 
 
- 
+### Export content to a dataset
+
+`view.export(ds, 'new_df')` 
