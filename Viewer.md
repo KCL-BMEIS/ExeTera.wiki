@@ -13,8 +13,37 @@ The Mask consists of an index-filter and a column-filter to determine what conte
  
 ### Create a mask
 
+`idxlist = np.array([1, 3, 5, 7])`
+
+`clmlist = np.array(['a', 'b', 'c', 'd'])`
+
+`mask = ViewerMask(idxlist, clmlist)`
+
+
 ### Mask operations (logical and/or)
+
+`m1 = mask & msk2  # logical and to select intersected elements`
+
+`m2 = mask | msk2  # logical or to select unioned elements`
+
+`m2 = m2 & ViewerMask(m2.index, np.array(['a', 'b']))  # change only the index or column filter`
 
 ### Create dataframe viewer
 
+`view = Viewer(df)`
+
+`mask = ViewerMask(np.where(num.data[:] > 3), np.array(['num']))`
+
+`view.mask = mask`
+
 ### Access content from viewer
+
+`view[:]  # everything`
+
+`view['num']  # a specific column`
+
+`view[['num', 'id', 'date']]  # a list of columns`
+
+`view[1:3, 'num']  # partial from a specific column` 
+
+ 
