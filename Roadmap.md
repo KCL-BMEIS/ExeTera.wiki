@@ -8,9 +8,9 @@ ExeTera is under active development. Our primary goals for the software are as f
 These correspond to the three pillars of functionality that we believe can create an innovative, world beating software package combining data curation and analytics.
 
 The Roadmap page is divided into subsections, each dealing with an aspect of the software:
-1. API
+1. [API](DataFrame API)
+1. [Serialization](Serialization)
 1. Execution
-1. Serialization
 1. Data curation
 
 # API
@@ -43,6 +43,8 @@ We still have a number of areas where ExeTera's API can be argued to be unnecess
 3. Access to journalling
 4. Moving functionality out of Session to the appropriate classes (Dataset / DataFrame / Field)
 
+
+## Serialization
 
 ## Move away from HDF5
 
