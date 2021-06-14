@@ -35,6 +35,8 @@ As ExeTera has some critical differences to Pandas and so there are areas in whi
 
 ## Cleaner syntax
 
+**Priority High to Low**
+
 We still have a number of areas where ExeTera's API can be argued to be unnecessarily complicated:
 1. `.data` on Field
 2. Access to scalable sorts
@@ -43,6 +45,8 @@ We still have a number of areas where ExeTera's API can be argued to be unnecess
 
 
 ## Move away from HDF5
+
+** Priority High **
 
 HDF5 has worked to provide us a good initial implementation for the serialized dataset, but it has a number of serious issues that require workarounds:
 1. Data cannot be properly deleted from a HDF5 dataset
@@ -68,6 +72,8 @@ Whilst iteration will always be slower than performing numpy-style operations on
 
 
 ## Performance and scale improvements
+
+**Priority Medium to Low**
 
 Performance and scale improvements can be delivered through several mechanisms:
 1. Selection of the appropriate fast code generation technology (Numba, Cython or native C/C++)
