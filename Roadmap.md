@@ -68,21 +68,7 @@ HDF5 has worked to provide us a good initial implementation for the serialized d
 3. It has some restrictions on read-based concurrency
 4. The `h5py` python library that wraps the underlying C library is very inefficient, particularly for iteration
 
-### Deleting data
-
-When HDF5 datasets (the HDF5 equivalent of a numpy array) is deleted, the series is marked as having been deleted but the space is not reclaimed. This can only be done by running the `h5repack` command, which takes many minutes to run on datasets the size of the Covid Symptom Study. It is very easy for a user to thus consume their entire drive by creating and deleting temporary fields. As a result, the user has to adopt unnecessarily complex workflows that categorise datasets as 'source', 'temporary', and 'destination', which adds to the cognative load of using ExeTera.
-
-### Fragility
-
-As any write-based interaction with a HDF5 dataset is capable of leaving a dataset in an invalid and irretrievable state simply by interrupting the execution of one of the HDF5 commands, we have to protect all HDF5 write commands in such a way that they cannot be interrupted. We currently use threads for this purpose. This is another reason why we suggest to users that once a dataset is generated, they treat it as a read-only 'source' dataset.
-
-### Read-based concurrency
-
-TODO: qualify this statement with HDF5 documentation. Read based concurrency appears to be unnecessarily limited in HDF5 files.
-
-### `h5py` iterator Performance
-
-Whilst iteration will always be slower than performing numpy-style operations on fields, `h5py` adds several further orders of magnitude of overhead to iterative access. This can certainly be improved upcoming
+These points are described in more detail in [Roadmap: Move away from HDF5](Roadmap-Move-Away-From-HDF5)
 
 
 ## Performance and scale improvements
