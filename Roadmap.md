@@ -10,7 +10,7 @@ These correspond to the three pillars of functionality that we believe can creat
 # Upcoming releases
 
 Please note, these releases do not currently have a regular release schedule, but can be expected roughly every four to eight weeks.
-Their contents may change to respond to the needs of our userbase.
+Their contents may change to respond to the needs of our userbase. This page is likely to be updated quite regularly.
 
 ### v0.6
 * [R wrapper for Exetera](#R-wrapper-for-ExeTera)
@@ -19,7 +19,7 @@ Their contents may change to respond to the needs of our userbase.
 
 ### v0.7
 * [DataFrame API: Pandas second tier](#Dataframe-api-pandas-second-tier)
-* [DataFrame views](Dataframe-views)
+* [DataFrame views](#Dataframe-views)
 
 ### v0.8
 * [DataFrame API: Pandas third tier](#Dataframe-api-pandas-third-tier)
