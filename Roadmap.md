@@ -139,3 +139,5 @@ f = 1 / d
 Nothing is calculated until f is evaluated. This works well with ExeTera fields. Fields encapsulate the underlying arrays and give two natural points at which evaluation can be performed:
 1. Writes of fields to DataFrames (provided that dataframes are always backed to the drive)
 2. Evaluations of in memory fields e.g. `foo.data[:]`
+
+Other graph computation and execution APIs exist. We can also consider Apache Arrows graph computation library, although it is a recent addition, or Spark, although it requires Java and is a more heavyweight proposition for a Python user who doesn't necessarily require libraries from the Java ecosystem.
