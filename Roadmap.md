@@ -10,7 +10,7 @@ These correspond to the three pillars of functionality that we believe can creat
 # Upcoming releases
 
 Please note, these releases do not currently have a regular release schedule, but can be expected roughly every four to eight weeks.
-Their contents may change to respond to the needs of our userbase. This page is likely to be updated quite regularly.
+Their contents may change to respond to the needs of our userbase. This page is updated quite regularly.
 
 ### v0.6
 * [R wrapper for Exetera](#R-wrapper-for-ExeTera)
