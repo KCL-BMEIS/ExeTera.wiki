@@ -13,19 +13,20 @@ Please note, these releases do not currently have a regular release schedule, bu
 Their contents may change to respond to the needs of our userbase.
 
 ### v0.6
-
 * [R wrapper for Exetera](#R-wrapper-for-ExeTera)
 * [Import API](#Import-API)
-* [DataFrame API: sort](#Dataframe-api-sort)
+* [DataFrame API: first tier](#Dataframe-api-first-tier)
 
 ### v0.7
-
-* [DataFrame API: Pandas first tier](Dataframe-api-pandas-first-tier)
+* [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
 * [DataFrame API: dataframe views](Dataframe-api-dataframe-views)
 
 ### v0.8
-
 * [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
+* [Filesystem-based serialized datastore](Filesystem-based-serialized-datastore)
+
+### v0.9
+* [DataFrame API: Pandas third tier](Dataframe-api-pandas-third-tier)
 
 # Roadmap items
 
@@ -39,8 +40,6 @@ The rest of the Roadmap page is divided into subsections, each dealing with an a
 
 ## R wrapper for ExeTera
 
-**Target: v0.6**
-
 ExeTera is currently a Python-only library. R users can access ExeTera through Reticulate, an R library written to interop with Python packages, but this is onerous for two of reasons:
 1. Syntactic sugar in Python such as slices does not work in R, and so data fetching involves the creation of explicit slice objects
 2. ExeTera (like most Python libraries) uses 0-based indices, whereas R uses 1-based indices, so the user must perform this conversion correctly every time
@@ -52,17 +51,36 @@ We propose to write an R library that wraps Sessions, Datasets, DataFrames and F
 
 ### DataFrame API
 
-**Target: v0.6 - v0.9**
-
 Pandas' DataFrame API (itself based on the R data.frame) has a rich set of functionality that is not yet supported by ExeTera. This missing functionality ranges from 'implement as soon as humanly possible' to 'implement when we have time to do so'. We should be guided by our users in this matter, but we have an initial set of priorities that should be refined upon.
 
 As ExeTera has some critical differences to Pandas and so there are areas in which we must necessarily deviate from the API. The largest difference is that ExeTera doesn't keep the DataFrame field values in memory but reads them from drive when they are required. This changes `DataFrame.merge` for example, as it is necessary to specify a DataFrame instance to which merged values should be written.
 
 We should tackle this work in a series of stages so that for each new release we have broadened the API.
 
-### Cleaner Syntax
+The work is divided into four tiers:
+1. Tier 1 is critical API that we have identified as core-functionality that ExeTera DataFrames need as soon as possible
+1. Tiers 2 and 3 are necessary functionality that we want to add to ExeTera DataFrames but ordered by priority so that they can be released regularly and often
+1. Tier 4 and onwards is functionality that aren't considered necessary at present but will be added to the roadmap if our users indicate a need
 
-**Target: v0.7 onwards**
+#### DataFrame API: first tier
+* one of `groupby` / `aggregate`: currently DataFrame has apply_spans functions but not aggregate; these must be used from Session
+* `sort`: this is currently done by passing DataFrames to Session
+* `describe`: this is a functionality that is beloved of data scientists at KCL and we should provide it
+* various statistical measures and math functions that are available for the underlying numeric Numpy arrays
+
+#### DataFrame API: second tier
+* the other of  `groupby` / `aggregate`
+* TODO: further grouping of Pandas functionality
+
+#### DataFrame API: third tier
+* TODO: further grouping of Pandas functionality
+
+#### DataFrame API: fourth tier
+* TODO: further grouping of Pandas functionality
+  
+
+
+### Cleaner Syntax
 
 We still have a number of areas where ExeTera's API can be argued to be unnecessarily complicated:
 1. `.data` on Field
@@ -81,9 +99,7 @@ Journalling functionality should be incorporated into the DataFrame namespace, s
 
 ## Serialization
 
-### Move away from HDF5
-
-**Target: v0.8**
+### Filesystem-based serialized datastore
 
 HDF5 has worked to provide us a good initial implementation for the serialized dataset, but it has a number of serious issues that require workarounds:
 1. Data cannot be properly deleted from a HDF5 dataset
@@ -95,8 +111,6 @@ These points are described in more detail in [Roadmap: Move away from HDF5](Road
 
 
 ## Performance and scale improvements
-
-**Priority Medium to Low**
 
 Performance and scale improvements can be delivered through several mechanisms:
 1. Selection of the appropriate fast code generation technology (Numba, Cython or native C/C++)
