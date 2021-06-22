@@ -60,7 +60,7 @@ API documentation can be found at [readthedocs.io](https://exetera.readthedocs.i
 Having run `exetera import`, you should have a hdf5 file containing the fields imported from the source csv files, along with additional fields that have been generated from the source data. Once this is done, you can query fields, run custom analyses and write additional fields to your dataset (or to additional files).
 
 # Roadmap
-We are committed to the ongoing development of ExeTera. Please see [Roadmap](Roadmap) for details on the additions and improvements that we plan to make in the upcoming releases.
+We are committed to the ongoing development of ExeTera. Please see the [Roadmap](Roadmap) for details on the additions and improvements that we plan to make in the upcoming releases.
 
 
 
