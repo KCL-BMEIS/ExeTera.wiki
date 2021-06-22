@@ -124,7 +124,7 @@ HDF5 has worked to provide us a good initial implementation for the serialized d
 These points are described in more detail in [Roadmap: Move away from HDF5](Roadmap-Move-Away-From-HDF5)
 
 
-## Performance and scale improvements
+## Performance and scale
 
 Performance and scale improvements can be delivered through several mechanisms:
 1. Selection of the appropriate fast code generation technology (Numba, Cython or native C/C++)
