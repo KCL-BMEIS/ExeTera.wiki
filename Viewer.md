@@ -1,6 +1,11 @@
-One of the drawbacks of deep associated with HDF5 is that the HDF5 file size will keep increasing if you use HDF5 file to store the intermedia results. 
+# DataFrame Views
 
-To medigate this problem, we can use 1) a memory based dataframe, like Pandas; or 2) a memory based content index. Given the huge memory consumption and low performance in joins of Pandas, the Viewer function of ExeTera implement method 2, that is store the index of selected content in the memory for fast processing.
+One of the drawbacks associated with persisting dataframes to the drive is that large datasets can quickly take up large amounts of space. This is exacerbated with our use of HDF5 as the HDF5 file size will keep increasing if you use HDF5 file to store the intermediate results. 
+
+To mitigate this problem, we can use:
+1. a memory based dataframe, like Pandas
+2: a memory based content index
+Given the huge memory consumption and low performance in joins of Pandas, the Viewer function of ExeTera implement method 2, that is store the index of selected content in the memory for fast processing.
 
 
 ![](https://raw.githubusercontent.com/deng113jie/ExeTera/c35d9e40d0cf0e738a6f72ae5cdac191499784b4/Screenshot%20from%202021-06-10%2010-23-38.png)
