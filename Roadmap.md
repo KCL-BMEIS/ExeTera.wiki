@@ -8,14 +8,13 @@ ExeTera is under active development. Our primary goals for the software are as f
 These correspond to the three pillars of functionality that we believe can create an innovative, world beating software package combining data curation and analytics.
 
 The Roadmap page is divided into subsections, each dealing with an aspect of the software:
-1. [API](#API)
+1. [R wrappers for ExeTera](R-wrappers-for-ExeTera)
+1. [DataFrame API](DataFrame-API)
 1. [Serialization](Serialization)
 1. Execution
 1. Data curation
 
-# API
-
-## R wrappers for ExeTera
+# R wrappers for ExeTera
 
 **Target: v0.6**
 
