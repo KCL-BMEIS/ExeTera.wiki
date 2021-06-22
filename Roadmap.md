@@ -180,4 +180,5 @@ Journalling at present is limited only to compatible tables, and does not scale 
 Algorithms versioning should become a first-class concept in ExeTera. This allows algorithms to be effectively immutable once registered, so that a given script plus data always produces the same result, hardware notwithstanding. There are a number of ways that this could be done, but we have to be aware of the following confounding factors:
 * random number generation
 * concurrency
+
 One potential mechanism is the ability to register python files as assets containing algorithms. Once registered, that algorithm can be copied in some fashion for subsequent dynamic loading. The user can register the same file subsequently; if changed, it will register a new version of the algorithm.
