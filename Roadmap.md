@@ -15,7 +15,7 @@ Their contents may change to respond to the needs of our userbase.
 ### v0.6
 * [R wrapper for Exetera](#R-wrapper-for-ExeTera)
 * [Import API](#Import-API)
-* [DataFrame API: first tier](#Dataframe-api-pandas-first-tier)
+* [DataFrame API: Pandas first tier](#Dataframe-api-pandas-first-tier)
 
 ### v0.7
 * [DataFrame API: Pandas second tier](#Dataframe-api-pandas-second-tier)
