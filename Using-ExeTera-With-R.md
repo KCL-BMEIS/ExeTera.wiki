@@ -37,6 +37,7 @@ output = session$open_dataset('playground.hdf5', 'w', 'output')
 
 ### Fields
 
+### Putting Together
 This example shows how you can access data from a given field (WORK IN PROGRESS!).
 ```
 library(reticulate) 
