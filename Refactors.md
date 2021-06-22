@@ -1,5 +1,9 @@
 # Refactoring ExeTera
 
+# Out of date page!!!
+
+This page is gradually becoming out of date, and the reader should refer to [Roadmap](Roadmap) instead
+
 A number of high-level, big impact changes need to be made to the ExeTera codebase. These are required to make ExeTera API more generalisable and easier to use, but allow to allow for upcoming changes to be carried out with less impact, both in terms of code changes and in terms of changes to the API.
 
 The following major refactors are planned:
@@ -37,7 +41,7 @@ This is the DataStore intended to replace the usage of the hdf5 datastore.
   * indirect mapping with folders
     * json metadata schema includes mapping from field to logical location;
       fields stored to optimise file system usage
-    *
+
 
 
 ## DataStore concurrency
