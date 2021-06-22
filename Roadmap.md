@@ -35,11 +35,11 @@ Their contents may change to respond to the needs of our userbase.
 
 The rest of the Roadmap page is divided into subsections, each dealing with an aspect of the software:
 1. [R wrapper for ExeTera](#R-wrapper-for-ExeTera)
-1. [API](API)
+1. [API](#API)
 1. [Technical refactors](#Technical-refactors)
-1. [Serialization](Serialization)
-1. Execution
-1. Data curation
+1. [Serialization](#Serialization)
+1. [Performance and scale](#Performance-and-scale)
+1. [Data curation](#Data-curation)
 
 ## R wrapper for ExeTera
 
