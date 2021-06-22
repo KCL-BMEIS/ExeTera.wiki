@@ -22,11 +22,14 @@ Their contents may change to respond to the needs of our userbase.
 * [DataFrame API: dataframe views](Dataframe-api-dataframe-views)
 
 ### v0.8
-* [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
+* [DataFrame API: Pandas third tier](Dataframe-api-pandas-third-tier)
 * [Filesystem-based serialized datastore](Filesystem-based-serialized-datastore)
 
 ### v0.9
-* [DataFrame API: Pandas third tier](Dataframe-api-pandas-third-tier)
+* [DataFrame API: Pandas fourth tier](Dataframe-api-pandas-fourth-tier)
+
+### v0.10
+* [DataFrame API: ]()
 
 # Roadmap items
 
@@ -116,3 +119,23 @@ Performance and scale improvements can be delivered through several mechanisms:
 1. Selection of the appropriate fast code generation technology (Numba, Cython or native C/C++)
 2. Increase of the field API footprint, so that all operations can be performed scalably under the hood
 3. Adoption of a multi-core/multi-node graph compiler / scheduler / executor to carry out ExeTera processing (Dask / Arrow / Spark)
+
+### Graph compilation and execution
+
+We need to move to some kind of graph-based compilation and execution engine in order to scale ExeTera to true multi-core / multi-node computation.
+
+We could have an intermediate step in which we perform operations across fields using multiple cores, but this doesn't help memory pressure, and also adds read / write pressure due to increased reading / writing to drive.
+
+Graph compilation and execution are very powerful mechanisms for multi-core execution in the general case, and the right implmentations scale to multiple nodes also. Graph compilation and execution can eliminate intermediate writes to drive where the user otherwise has to do them to manage working memory.
+
+We have looked at Dask as a solution for this. Dask has great array primitives with the same rich set of operations as Numpy arrays have. For operations that are not directly supported by Dask arrays, we can write custom operators that perform the tasks that are currently performed under the hood on Numpy arrays.
+
+In Dask, one typically sets up a series of statements such as:
+```
+c = a + b
+d = c * e
+f = 1 / d
+```
+Nothing is calculated until f is evaluated. This works well with ExeTera fields. Fields encapsulate the underlying arrays and give two natural points at which evaluation can be performed:
+1. Writes of fields to DataFrames (provided that dataframes are always backed to the drive)
+2. Evaluations of in memory fields e.g. `foo.data[:]`
