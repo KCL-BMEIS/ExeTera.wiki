@@ -18,18 +18,18 @@ Their contents may change to respond to the needs of our userbase.
 * [DataFrame API: first tier](#Dataframe-api-first-tier)
 
 ### v0.7
-* [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
+* [DataFrame API: Pandas second tier](#Dataframe-api-pandas-second-tier)
 * [DataFrame views](Dataframe-views)
 
 ### v0.8
-* [DataFrame API: Pandas third tier](Dataframe-api-pandas-third-tier)
-* [Filesystem-based serialized datastore](Filesystem-based-serialized-datastore)
+* [DataFrame API: Pandas third tier](#Dataframe-api-pandas-third-tier)
+* [Filesystem-based serialized datastore](#Filesystem-based-serialized-datastore)
 
 ### v0.9
-* [DataFrame API: Pandas fourth tier](Dataframe-api-pandas-fourth-tier)
+* [DataFrame API: Pandas fourth tier]#(Dataframe-api-pandas-fourth-tier)
 
 ### v0.10
-* [DataFrame API: ]()
+* [Graph-based compilation and execution](#Graph-based-compilation-and-execution)
 
 # Roadmap items
 
@@ -131,7 +131,7 @@ Performance and scale improvements can be delivered through several mechanisms:
 2. Increase of the field API footprint, so that all operations can be performed scalably under the hood
 3. Adoption of a multi-core/multi-node graph compiler / scheduler / executor to carry out ExeTera processing (Dask / Arrow / Spark)
 
-### Graph compilation and execution
+### Graph-based compilation and execution
 
 We need to move to some kind of graph-based compilation and execution engine in order to scale ExeTera to true multi-core / multi-node computation.
 
