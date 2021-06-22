@@ -52,6 +52,10 @@ We propose to write an R library that wraps Sessions, Datasets, DataFrames and F
 
 ## API
 
+### Import API
+
+Importing is mainly done through the use of schema files and the `exetera import` command, but it should also be readily accessible through the API. We have importer objects that are used internally when the import is performed, but with a little bit of work, this can be made part of the API, along with an accompanying `read_csv` function in the DataFrame module.
+
 ### DataFrame API
 
 Pandas' DataFrame API (itself based on the R data.frame) has a rich set of functionality that is not yet supported by ExeTera. This missing functionality ranges from 'implement as soon as humanly possible' to 'implement when we have time to do so'. We should be guided by our users in this matter, but we have an initial set of priorities that should be refined upon.
