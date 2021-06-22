@@ -17,7 +17,7 @@ The Roadmap page is divided into subsections, each dealing with an aspect of the
 
 ## R wrappers for ExeTera
 
-**Priority: High**
+**Target: v0.6**
 
 ExeTera is currently a Python-only library. R users can access ExeTera through Reticulate, an R library written to interop with Python packages, but this is onerous for two of reasons:
 1. Syntactic sugar in Python such as slices does not work in R, and so data fetching involves the creation of explicit slice objects
@@ -28,14 +28,19 @@ We propose to write an R library that wraps Sessions, Datasets, DataFrames and F
 
 ## DataFrame API
 
+**Target: v0.6 - v0.9**
+
 Pandas' DataFrame API (itself based on the R data.frame) has a rich set of functionality that is not yet supported by ExeTera. This missing functionality ranges from 'implement as soon as humanly possible' to 'implement when we have time to do so'. We should be guided by our users in this matter, but we have an initial set of priorities that should be refined upon.
 
 As ExeTera has some critical differences to Pandas and so there are areas in which we must necessarily deviate from the API. The largest difference is that ExeTera doesn't keep the DataFrame field values in memory but reads them from drive when they are required. This changes `DataFrame.merge` for example, as it is necessary to specify a DataFrame instance to which merged values should be written.
 
+We should tackle this work in a series of stages so that for each new release we have broadened the API.
+
+
 
 ## Cleaner syntax
 
-**Priority High to Low**
+**Target: v0.7 onwards**
 
 We still have a number of areas where ExeTera's API can be argued to be unnecessarily complicated:
 1. `.data` on Field
@@ -48,7 +53,7 @@ We still have a number of areas where ExeTera's API can be argued to be unnecess
 
 ## Move away from HDF5
 
-** Priority High **
+**Target: v0.8**
 
 HDF5 has worked to provide us a good initial implementation for the serialized dataset, but it has a number of serious issues that require workarounds:
 1. Data cannot be properly deleted from a HDF5 dataset
