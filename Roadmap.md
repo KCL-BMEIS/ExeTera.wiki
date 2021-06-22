@@ -19,7 +19,7 @@ Their contents may change to respond to the needs of our userbase.
 
 ### v0.7
 * [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
-* [DataFrame API: dataframe views](Dataframe-api-dataframe-views)
+* [DataFrame views](Dataframe-views)
 
 ### v0.8
 * [DataFrame API: Pandas third tier](Dataframe-api-pandas-third-tier)
@@ -80,6 +80,17 @@ The work is divided into four tiers:
 
 #### DataFrame API: fourth tier
 * TODO: further grouping of Pandas functionality
+
+### DataFrame Views
+
+As all ExeTera data frames are backed up by the drive, filtering operations, either row or column-based, and sorting operations can quickly consume large amounts of memory, as well as being unnecessarily slow to complete. As such, ExeTera would benefit from the ability to present filtered views based on existing dataframes.
+
+This is covered in more detail in [DataFrame Views](Viewer), but to summarise:
+ * Filtering columns should always be able to be a view onto an existing DataFrame
+ * Filtering rows should usually be a view onto an existing dataframe, with a corresponding filter fields
+ * Sorting rows can potentially be a view onto an existing dataframe, but we may want some API by which the user prefers that to a hard copy of the DataFrame
+
+ There is also the question as to whether a dataframe view is an explicit user requested thing or whether we also have them as optimisations that last until the user writes to a field or dataframe.
   
 
 
