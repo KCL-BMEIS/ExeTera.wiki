@@ -1,4 +1,4 @@
-# ExeTera roadmap
+# The ExeTera roadmap
 
 ExeTera is under active development. Our primary goals for the software are as follows:
 1. Provide a full, rich API that is familiar to users of Pandas
@@ -7,14 +7,35 @@ ExeTera is under active development. Our primary goals for the software are as f
 
 These correspond to the three pillars of functionality that we believe can create an innovative, world beating software package combining data curation and analytics.
 
-The Roadmap page is divided into subsections, each dealing with an aspect of the software:
-1. [R wrappers for ExeTera](R-wrappers-for-ExeTera)
+# Upcoming releases
+
+Please note, these releases do not currently have a regular release schedule, but can be expected roughly every four to eight weeks.
+Their contents may change to respond to the needs of our userbase.
+
+### v0.6
+
+* [R wrapper for Exetera](#R-wrapper-for-ExeTera)
+* [Import API](#Import-API)
+* [DataFrame API: sort](#Dataframe-api-sort)
+
+### v0.7
+
+* [DataFrame API: Pandas first tier](Dataframe-api-pandas-first-tier)
+* [DataFrame API: dataframe views](Dataframe-api-dataframe-views)
+
+### v0.8
+
+* [DataFrame API: Pandas second tier](Dataframe-api-pandas-second-tier)
+
+The rest of the Roadmap page is divided into subsections, each dealing with an aspect of the software:
+1. [R wrapper for ExeTera](#R-wrapper-for-ExeTera)
 1. [API](API)
+1. [Technical refactors](#Technical-refactors)
 1. [Serialization](Serialization)
 1. Execution
 1. Data curation
 
-# R wrappers for ExeTera
+# R wrapper for ExeTera
 
 **Target: v0.6**
 
