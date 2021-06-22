@@ -26,7 +26,7 @@ Their contents may change to respond to the needs of our userbase.
 * [Filesystem-based serialized datastore](#Filesystem-based-serialized-datastore)
 
 ### v0.9
-* [DataFrame API: Pandas fourth tier]#(Dataframe-api-pandas-fourth-tier)
+* [DataFrame API: Pandas fourth tier](#Dataframe-api-pandas-fourth-tier)
 
 ### v0.10
 * [Graph-based compilation and execution](#Graph-based-compilation-and-execution)
@@ -65,20 +65,20 @@ The work is divided into four tiers:
 1. Tiers 2 and 3 are necessary functionality that we want to add to ExeTera DataFrames but ordered by priority so that they can be released regularly and often
 1. Tier 4 and onwards is functionality that aren't considered necessary at present but will be added to the roadmap if our users indicate a need
 
-#### DataFrame API: first tier
+#### DataFrame API: Pandas first tier
 * one of `groupby` / `aggregate`: currently DataFrame has apply_spans functions but not aggregate; these must be used from Session
 * `sort`: this is currently done by passing DataFrames to Session
 * `describe`: this is a functionality that is beloved of data scientists at KCL and we should provide it
 * various statistical measures and math functions that are available for the underlying numeric Numpy arrays
 
-#### DataFrame API: second tier
+#### DataFrame API: Pandas second tier
 * the other of  `groupby` / `aggregate`
 * TODO: further grouping of Pandas functionality
 
-#### DataFrame API: third tier
+#### DataFrame API: Pandas third tier
 * TODO: further grouping of Pandas functionality
 
-#### DataFrame API: fourth tier
+#### DataFrame API: Pandas fourth tier
 * TODO: further grouping of Pandas functionality
 
 ### DataFrame Views
