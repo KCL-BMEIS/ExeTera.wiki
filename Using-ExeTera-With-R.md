@@ -31,32 +31,43 @@ Note the proper way of opening a session is through the python 'with' statement.
 ### ExeTera DataSet
 Once the session instance is created, you can use session to open or create a dataset object. If open an existing hdf5 file, the data inside the file is automatically loaded into dataframes. 
 
-`
+```
 source = session$open_dataset('abc.h5', 'r+', 'source') # 'r' to open an existing hdf5 file
 output = session$open_dataset('playground.hdf5', 'w', 'output') # 'w' to create a new hdf5 file
 ds.keys(output)  # show existing dataframes
-`
+```
 
 ### ExeTera DataFrame
 The dataframe is the store unit of multiple fields, equivalent to a Pandas DataFrame or CSV file. 
 
 You can check the fields available in a dataframe: `df.keys(df)`
+
 Get an existing field: `df['num']`
+
 Create a new field: `df$create_numeric('num','uint32')`
+
 Apply filter to all the fields: `df$apply_filter(filter)`
+
 Re-index all the fields: `df$apply_index(index)`
 
 ### Fields
 The field is one column of data.
+
 Once you have a field, you can get the whole data: `fld.data(df['num'])`
+
 Or a subset: `fld.data(df['num'], 1:2)`
+
 Write data to field: `df['num']$data$write(c(1,2,3))`
+
 Apply filter: `df['num']$apply_filter(filter)`
+
 Re-index: `df['num']$apply_index()`
 
 ### Other Utilities
+```
 util.uniq_c(field), equivalent to the numpy's unique(return_counts=True)
 df.write_csv(dataframe, 'csv_file_name.csv'), write a dataframe to csv file
+```
 
 ### Putting Together
 This example shows how you can access data from a given field (WORK IN PROGRESS!).
