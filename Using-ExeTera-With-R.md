@@ -7,6 +7,8 @@ It is possible to access ExeTera DataFrames and Fields through R but as it stand
 
 ## Accessing ExeTera through ExeTera-R-Wrapper
 ### Environment Setup
+Before start, please make sure you have 'reticulate' and 'devtools' installed in your R environment.
+
 Under the development stage, the ExeTera-R-Wrapper is loaded using devtools:
 
 `library(devtools) # load devtools`
