@@ -27,15 +27,13 @@ exetera import
 
 
 # Importing through code
+dest_file_name 
+include = 
+
 Example:
 ```python
-from exetera.core.session import Session
 
-with Session() as s:
-    src = s.open_dataset('/path/to/my/source/dataset', 'r', 'src')
-    dest = s.open_dataset('/path/to/my/result/dataset', 'w', 'dest')
-
-    # code...
+importer.import_with_schema(timestamp, output_hdf5_name, schema, tokens, args.overwrite, include, exclude)
 ```
 
 See the wiki for detailed examples of how to interact with the hdf5 datastore.
