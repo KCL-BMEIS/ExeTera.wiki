@@ -27,13 +27,11 @@ exetera import
 
 
 # Importing through code
-dest_file_name 
-include = 
 
 Example:
 ```python
 
-importer.import_with_schema(timestamp, output_hdf5_name, schema, tokens, args.overwrite, include, exclude)
+importer.import_with_schema(timestamp, output_hdf5_name, schema, tokens, args.overwrite, include_fields, exclude_fields)
 ```
 
 See the wiki for detailed examples of how to interact with the hdf5 datastore.
