@@ -153,13 +153,13 @@ tsf = session.create_timestamp(patients, 'foobar')
 ### Write to a field in chunks
 ```
 for c in chunks_from_somewhere:
-    field.write_part(c)
+    field.data.write_part(c)
 field.flush()
 ```
 
 ### Write to a field in a single go
 ```
-field.write(generate_data_from_somewhere())
+field.data.write(generate_data_from_somewhere())
 ```
 
 ### Referring to fields
