@@ -1,58 +1,32 @@
-# DataFrame Views
-
-One of the drawbacks associated with persisting dataframes to the drive is that large datasets can quickly take up large amounts of space. This is exacerbated with our use of HDF5 as the HDF5 file size will keep increasing if you use HDF5 file to store the intermediate results. 
-
-To mitigate this problem, we can use:
-1. a memory based dataframe, like Pandas
-2: a memory based content index
-Given the huge memory consumption and low performance in joins of Pandas, the Viewer function of ExeTera implement method 2, that is store the index of selected content in the memory for fast processing.
+# what is a view
+A view is a special field that has a ‘source_field’ in it’s hdf5 attributes. In this case, the view will initialize the dataset from the destination specified by the ‘source_field’ rather than in it’s own hdf5 storage. 
 
 
-![](https://raw.githubusercontent.com/deng113jie/ExeTera/c35d9e40d0cf0e738a6f72ae5cdac191499784b4/Screenshot%20from%202021-06-10%2010-23-38.png)
+The benefit of using a view is to reduce disk IO during apply_index and apply_filter operations. The index or filter will be stored in the dataframe, the view can read from the source field and combing the index or filter to achieve the filtering operation without writing an extra copy of data.
 
-With the viewer, one can get access to partial of content from a dataframe, as well as compute, manipulate the content. 
-While the viewer is focused on the operations, the Mask{link} performs the actual filtering of the content.
+Specifically, the dataframe._filters_grp is the hdf5 group where the index or filters are stored. The boolean filter will be transferred as an integer index during apply_filter function. The index filter is stored as a NumericField in the dataframe._add_view function.
 
-### Mask
-The Mask consists of an index-filter and a column-filter to determine what content are shown from the original dataframe. The index filter is an ndarray of integers (not True/False, for flexible length), the column filter is an ndarray of  strings (the name of columns).
- 
-### Create a mask
+# how to generate a view
 
-`idxlist = np.array([1, 3, 5, 7])`
+The user can either 1) call apply_filter or apply_index to generate views with index filters, 2) or simply call dataframe.view() to generate views without index filters. The internal function is dataframe._add_view() which take care the construction. Please note the view can only be created from the field that co-exist in the same dataset/file, as associate view with field from a different file will bring lots of uncertainty. 
 
-`clmlist = np.array(['a', 'b', 'c', 'd'])`
+The view is only a special instance of field, so that the construction is similar: 1) call the field.base_view_constructor to setup the h5group and, 2) call the specific field type constructor to initialize the field instance. However, there is also a special action, that is 3) attach the view to the source field so that the source field can notify the view if the underly data is changed. These three actions can be seen from in the upper part from dataframe._add_view().
 
-`mask = ViewerMask(idxlist, clmlist)`
+You can tell if a field is a view by field.is_view(), this method will check the ‘source_field’ attributes in the field’s hdf5 group. If this attribute is present, then this field is a view.
 
+# Fetch data from a view
+As a view is just like a field to users, you can still use field.data[:] to fetch the data from the view. In the field implementation, the member  ‘data’ is a FieldArray. Hence, the difference of a view and field is during the initialization of the FieldArray. Normally, FieldArray will load hdf5 dataset of the current hdf5 group (where field is stored); however in case of a view, the FieldArray will load data from the hdf5 group specified by the ‘source_field’ attribute.
 
-### Mask operations (logical and/or)
+Also in the case of where there is a filter/index for this view (field.filter is not None), the FieldArray will fetch the filter/index first and mask the underlying data first. These can be found on FieldArray.__getitem__ or IndexFieldArray.__getitem__ for indexed string.
 
-`m1 = mask & msk2  # logical and to select intersected elements`
+# life-cycle of a view
+## A view from a field
+Step0: you have a field in the dataframe, and called dataframe.apply_filter(), apply_index() or view()
+Step1: the view will be created and attach to the source field. The attach method is in the field, but call in dataframe._add_view.
+Step2: When the view.data is called, the view will initialize a FieldArray that point to the soure field rather than it’s own dataset. 
+Step3: When the field.data.write or field.data.clear is called, means the data will be modified, the data.write or data.clear will call field.update() to notify the field of the action. And then the field will pass the notification to the views in field.notify(). Once received the notification, the view.update() can perform certain actions. 
+Step4: At the moment, the view.update() will copy the original data to it’s own dataset, , re-initilize the data interface and delete the ‘source_field’ attribute (so that it’s not a view anymore).
 
-`m2 = mask | msk2  # logical or to select unioned elements`
+## An existing view
+As the view is stored in the hdf5, the view relationship can be presistenced over sessions. Upon loading a dataset (in dataset.__init__), the dataset will check if there is a view and call dataframe._bind_view() to attach the view to the field during initialization of dataset/dataframe/fields. This is why the view can only be created from a field that co-exist in the same dataset (hdf5 file). 
 
-`m2 = m2 & ViewerMask(m2.index, np.array(['a', 'b']))  # change only the index or column filter`
-
-### Create dataframe viewer
-
-`mask = ViewerMask(np.where(num.data[:] > 3), np.array(['num']))`
-
-`view = Viewer(df, mask)`
-
-Or you can change the mask afterwards:
-
-`view.mask = mask`
-
-### Access content from viewer
-
-`view[:]  # everything`
-
-`view['num']  # a specific column`
-
-`view[['num', 'id', 'date']]  # a list of columns`
-
-`view[1:3, 'num']  # partial from a specific column` 
-
-### Export content to a dataset
-
-`view.export(ds, 'new_df')` 
