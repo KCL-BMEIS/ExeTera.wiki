@@ -6,6 +6,8 @@ The benefit of using a view is to reduce disk IO during apply_index and apply_fi
 
 Specifically, the dataframe._filters_grp is the hdf5 group where the index or filters are stored. The boolean filter will be transferred as an integer index during apply_filter function. The index filter is stored as a NumericField in the dataframe._add_view function.
 
+![](https://github.com/KCL-BMEIS/ExeTera/blob/3153f2b3a1a181966db118af3811d905e9cdf706/docs/view_arch.png)
+
 # how to generate a view
 
 The user can either 1) call apply_filter or apply_index to generate views with index filters, 2) or simply call dataframe.view() to generate views without index filters. The internal function is dataframe._add_view() which take care the construction. Please note the view can only be created from the field that co-exist in the same dataset/file, as associate view with field from a different file will bring lots of uncertainty. 
@@ -22,10 +24,16 @@ Also in the case of where there is a filter/index for this view (field.filter is
 # life-cycle of a view
 ## A view from a field
 Step0: you have a field in the dataframe, and called dataframe.apply_filter(), apply_index() or view()
+
 Step1: the view will be created and attach to the source field. The attach method is in the field, but call in dataframe._add_view.
+
 Step2: When the view.data is called, the view will initialize a FieldArray that point to the soure field rather than it’s own dataset. 
+
 Step3: When the field.data.write or field.data.clear is called, means the data will be modified, the data.write or data.clear will call field.update() to notify the field of the action. And then the field will pass the notification to the views in field.notify(). Once received the notification, the view.update() can perform certain actions. 
+
 Step4: At the moment, the view.update() will copy the original data to it’s own dataset, , re-initilize the data interface and delete the ‘source_field’ attribute (so that it’s not a view anymore).
+
+![](https://github.com/KCL-BMEIS/ExeTera/blob/3153f2b3a1a181966db118af3811d905e9cdf706/docs/view_life.png)
 
 ## An existing view
 As the view is stored in the hdf5, the view relationship can be presistenced over sessions. Upon loading a dataset (in dataset.__init__), the dataset will check if there is a view and call dataframe._bind_view() to attach the view to the field during initialization of dataset/dataframe/fields. This is why the view can only be created from a field that co-exist in the same dataset (hdf5 file). 
